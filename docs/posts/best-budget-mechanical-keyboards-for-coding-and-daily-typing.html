@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Best Budget Mechanical Keyboards for Coding and Daily Typing | SmartPick Daily</title><meta name="description" content="Discover top budget mechanical keyboards that boost coding efficiency and daily typing comfort. Compare features, pros, cons, and find the perfect affordable pick.">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I need to buy a keyboard with RGB lighting?", "acceptedAnswer": {"@type": "Answer", "text": "RGB is purely aesthetic; it doesn\u2019t affect typing performance. Choose it only if you enjoy visual customization."}}, {"@type": "Question", "name": "Can I use a mechanical keyboard on a laptop without a USB\u2011C port?", "acceptedAnswer": {"@type": "Answer", "text": "Yes\u2014most budget keyboards come with a USB\u2011A cable or a detachable USB\u2011C cable that works with adapters."}}]}</script>
+  <style>
+:root {
+  --bg: #070b14;
+  --surface: rgba(17, 24, 39, 0.78);
+  --surface-solid: #111827;
+  --surface-2: rgba(30, 41, 59, 0.75);
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --accent: #14b8a6;
+  --accent-2: #38bdf8;
+  --accent-3: #a855f7;
+  --accent-soft: rgba(20, 184, 166, 0.16);
+  --border: rgba(148, 163, 184, 0.18);
+  --glow: 0 0 36px rgba(20, 184, 166, 0.22);
+}
+[data-theme="light"] {
+  --bg: #f1f5f9;
+  --surface: rgba(255, 255, 255, 0.88);
+  --surface-solid: #ffffff;
+  --surface-2: #f8fafc;
+  --text: #0f172a;
+  --muted: #475569;
+  --accent: #0f766e;
+  --accent-2: #0284c7;
+  --accent-3: #7c3aed;
+  --accent-soft: rgba(15, 118, 110, 0.12);
+  --border: rgba(15, 23, 42, 0.12);
+  --glow: 0 12px 30px rgba(15, 23, 42, 0.08);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  overflow-x: hidden;
+  padding-bottom: 76px;
+}
+#bg-canvas {
+  position: fixed; inset: 0; width: 100vw; height: 100vh;
+  z-index: -1; pointer-events: none; opacity: 0.75;
+}
+[data-theme="light"] #bg-canvas { opacity: 0.25; }
+#progress-bar {
+  position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
+  z-index: 999;
+}
+header {
+  position: sticky; top: 0; z-index: 60;
+  background: color-mix(in srgb, var(--surface-solid) 82%, transparent);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  padding: 0.85rem 1.2rem;
+}
+.nav-inner {
+  max-width: 1080px; margin: 0 auto;
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+}
+.brand {
+  font-size: 1.2rem; font-weight: 900; color: var(--text); text-decoration: none;
+  display: flex; align-items: center; gap: 0.5rem; letter-spacing: -0.02em;
+}
+.pulse-dot {
+  width: 10px; height: 10px; border-radius: 50%; background: var(--accent);
+  box-shadow: 0 0 12px var(--accent); animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.35); opacity: 0.65; }
+}
+.nav-links { display: flex; align-items: center; gap: 0.65rem; }
+.chip-btn {
+  background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+  padding: 0.42rem 0.8rem; border-radius: 999px; cursor: pointer; font-size: 0.82rem; font-weight: 700;
+  text-decoration: none; transition: transform 0.15s, border-color 0.15s;
+}
+.chip-btn:hover { transform: translateY(-1px); border-color: var(--accent); }
+.container { max-width: 1080px; margin: 1.5rem auto; padding: 0 1.1rem; }
+.article-wrap { max-width: 840px; margin: 1.5rem auto; padding: 0 1.1rem; }
+
+/* Hero Studio */
+.studio-hero {
+  position: relative; overflow: hidden;
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(15, 118, 110, 0.45) 55%, rgba(88, 28, 135, 0.42));
+  border: 1px solid var(--border); border-radius: 24px;
+  padding: 2rem 1.5rem; margin-bottom: 1.75rem; box-shadow: var(--glow);
+}
+[data-theme="light"] .studio-hero {
+  background: linear-gradient(135deg, #0f172a 0%, #0f766e 60%, #4338ca 100%);
+  color: #ffffff;
+}
+.studio-hero h1 {
+  margin: 0.5rem 0 0.6rem; font-size: clamp(1.8rem, 4.5vw, 2.8rem);
+  line-height: 1.1; letter-spacing: -0.03em; color: #ffffff;
+}
+.studio-hero p { margin: 0 0 1.25rem; color: rgba(255,255,255,0.86); max-width: 640px; font-size: 1rem; }
+.live-pill {
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.22);
+  color: #ffffff; padding: 0.28rem 0.75rem; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+}
+.hero-cta-row { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+.primary-btn {
+  background: linear-gradient(135deg, #14b8a6, #38bdf8); color: #04131a !important;
+  border: none; padding: 0.7rem 1.25rem; border-radius: 12px; font-weight: 800;
+  font-size: 0.92rem; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem;
+  box-shadow: 0 10px 24px rgba(20, 184, 166, 0.32); transition: transform 0.16s;
+}
+.primary-btn:hover { transform: translateY(-2px); }
+.ghost-btn {
+  background: rgba(255,255,255,0.12); color: #ffffff !important; border: 1px solid rgba(255,255,255,0.28);
+  padding: 0.7rem 1.15rem; border-radius: 12px; font-weight: 700; font-size: 0.92rem;
+  cursor: pointer; text-decoration: none;
+}
+
+/* Studio Sections & Glass Panels */
+.studio-section { margin-bottom: 2.25rem; scroll-margin-top: 80px; }
+.section-head {
+  display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap;
+  gap: 0.75rem; margin-bottom: 1rem;
+}
+.section-head h2 { margin: 0; font-size: 1.45rem; letter-spacing: -0.02em; }
+.section-sub { color: var(--muted); font-size: 0.9rem; margin: 0.15rem 0 0; }
+.glass-panel {
+  background: var(--surface); backdrop-filter: blur(14px);
+  border: 1px solid var(--border); border-radius: 20px; padding: 1.35rem;
+  box-shadow: var(--glow);
+}
+
+/* Interactive Setup Builder */
+.mode-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.1rem; }
+.mode-tab {
+  background: var(--surface-2); border: 1px solid var(--border); color: var(--muted);
+  padding: 0.5rem 0.95rem; border-radius: 12px; cursor: pointer; font-weight: 700; font-size: 0.86rem;
+  transition: all 0.15s;
+}
+.mode-tab.active {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #04131a; border-color: transparent;
+}
+.slider-row {
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;
+  margin-bottom: 0.65rem;
+}
+.budget-val {
+  font-size: 1.6rem; font-weight: 900;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+input[type="range"] {
+  width: 100%; accent-color: var(--accent); height: 8px; cursor: pointer; margin-bottom: 1.1rem;
+}
+.meter-track {
+  height: 10px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin-bottom: 1.1rem;
+  border: 1px solid var(--border);
+}
+.meter-fill {
+  height: 100%; width: 50%; background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
+  transition: width 0.25s ease;
+}
+.gear-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.85rem; }
+.gear-item {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px;
+  padding: 1rem; display: flex; flex-direction: column; justify-content: space-between;
+  transition: transform 0.18s, border-color 0.18s;
+}
+.gear-item:hover { transform: translateY(-3px); border-color: var(--accent); }
+.gear-price { font-size: 0.82rem; font-weight: 800; color: var(--accent-2); }
+
+/* Gear Battle Arena */
+.battle-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-top: 1rem; }
+.battle-card {
+  position: relative; background: var(--surface-2); border: 2px solid var(--border);
+  border-radius: 18px; padding: 1.35rem; cursor: pointer; text-align: left; color: var(--text);
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+.battle-card:hover { transform: translateY(-4px) scale(1.01); border-color: var(--accent-2); box-shadow: var(--glow); }
+.battle-tag { font-size: 0.75rem; font-weight: 800; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; }
+.dna-result {
+  margin-top: 1rem; padding: 1.1rem; border-radius: 14px;
+  background: var(--accent-soft); border: 1px solid var(--accent); display: none;
+}
+
+/* Guides Grid + 3D Tilt */
+.search-input {
+  width: 100%; max-width: 420px; background: var(--surface-2); border: 1px solid var(--border);
+  color: var(--text); padding: 0.65rem 1rem; border-radius: 12px; font-size: 0.92rem; outline: none;
+}
+.search-input:focus { border-color: var(--accent); }
+.pills { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0.85rem 0 1.2rem; }
+.pill {
+  background: var(--surface-2); border: 1px solid var(--border); color: var(--muted);
+  padding: 0.38rem 0.85rem; border-radius: 999px; cursor: pointer; font-size: 0.82rem; font-weight: 700;
+}
+.pill.active, .pill:hover { background: var(--accent); color: #04131a; border-color: var(--accent); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.15rem; }
+.card {
+  background: var(--surface); backdrop-filter: blur(12px);
+  border: 1px solid var(--border); border-radius: 18px; padding: 1.3rem;
+  display: flex; flex-direction: column; justify-content: space-between;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+  transform-style: preserve-3d;
+}
+.post-card:hover { border-color: var(--accent); box-shadow: var(--glow); }
+.badge {
+  display: inline-block; font-size: 0.72rem; font-weight: 800; color: var(--accent);
+  background: var(--accent-soft); padding: 0.2rem 0.6rem; border-radius: 999px;
+  text-transform: uppercase; letter-spacing: 0.04em; width: fit-content;
+}
+.meta { color: var(--muted); font-size: 0.83rem; margin: 0.4rem 0 0.75rem; }
+.btn {
+  display: inline-block; margin-top: 0.75rem; background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #04131a !important; text-decoration: none; padding: 0.58rem 0.95rem; border-radius: 10px;
+  font-weight: 800; font-size: 0.88rem; text-align: center;
+}
+.btn:hover { opacity: 0.92; }
+
+/* Article Specific */
+.hero-svg { width: 100%; height: auto; border-radius: 16px; margin: 0.75rem 0 1.2rem; display: block; }
+.verdict-box { background: var(--accent-soft); border-left: 4px solid var(--accent); padding: 1rem 1.2rem; border-radius: 12px; margin: 1.1rem 0; }
+.disclosure { background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.35); padding: 0.75rem 1rem; border-radius: 12px; font-size: 0.84rem; margin: 1rem 0; }
+.toc { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 1rem 1.2rem; margin: 1.1rem 0; }
+.toc a { color: var(--accent-2); text-decoration: none; font-size: 0.92rem; }
+.quiz-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 16px; padding: 1.2rem; margin: 1.4rem 0; }
+.quiz-opts { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.6rem; }
+.quiz-btn { background: var(--surface-solid); border: 1px solid var(--border); color: var(--text); padding: 0.5rem 0.9rem; border-radius: 10px; cursor: pointer; font-weight: 700; font-size: 0.86rem; }
+.quiz-btn.selected { background: var(--accent); color: #04131a; border-color: var(--accent); }
+.rec-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; margin: 1.2rem 0; }
+.rec-card { border: 2px solid var(--border); border-radius: 16px; padding: 1.15rem; background: var(--surface-2); display: flex; flex-direction: column; justify-content: space-between; }
+.rec-card.matched { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+.match-tag { display: none; background: var(--accent); color: #04131a; font-size: 0.72rem; font-weight: 800; padding: 0.2rem 0.55rem; border-radius: 6px; margin-bottom: 0.45rem; width: fit-content; }
+.rec-card.matched .match-tag { display: inline-block; }
+.table-wrap { overflow-x: auto; margin: 1.2rem 0; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+th, td { text-align: left; padding: 0.7rem; border-bottom: 1px solid var(--border); }
+th { background: var(--surface-2); font-weight: 800; }
+.share-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.4rem; }
+.share-btn { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); padding: 0.5rem 0.9rem; border-radius: 10px; text-decoration: none; font-size: 0.85rem; font-weight: 700; cursor: pointer; }
+
+/* AI Buddy Chat Drawer */
+.assistant-drawer {
+  position: fixed; bottom: 82px; right: 16px; width: min(390px, calc(100vw - 32px));
+  background: var(--surface-solid); border: 1px solid var(--border); border-radius: 20px;
+  box-shadow: 0 24px 55px rgba(0,0,0,0.45); z-index: 95; display: none; overflow: hidden;
+}
+.assistant-drawer.open { display: flex; flex-direction: column; }
+.drawer-head {
+  background: linear-gradient(135deg, #0f766e, #0284c7); color: #ffffff;
+  padding: 0.9rem 1rem; display: flex; justify-content: space-between; align-items: center; font-weight: 800;
+}
+.drawer-body { padding: 0.95rem; max-height: 320px; overflow-y: auto; font-size: 0.89rem; display: flex; flex-direction: column; gap: 0.65rem; }
+.msg-ai { background: var(--surface-2); border: 1px solid var(--border); padding: 0.7rem 0.85rem; border-radius: 14px 14px 14px 4px; }
+.msg-user { background: var(--accent-soft); border: 1px solid var(--accent); padding: 0.6rem 0.85rem; border-radius: 14px 14px 4px 14px; align-self: flex-end; }
+.quick-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0.5rem 0.9rem; border-top: 1px solid var(--border); }
+.quick-chip { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); font-size: 0.75rem; padding: 0.3rem 0.6rem; border-radius: 999px; cursor: pointer; }
+.drawer-input { display: flex; border-top: 1px solid var(--border); }
+.drawer-input input { flex: 1; border: none; padding: 0.8rem; background: var(--surface-solid); color: var(--text); outline: none; font-size: 0.9rem; }
+.drawer-input button { border: none; background: var(--accent); color: #04131a; padding: 0 1.1rem; font-weight: 800; cursor: pointer; }
+
+/* Mobile App Bottom Bar */
+.bottom-nav {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 80;
+  background: color-mix(in srgb, var(--surface-solid) 90%, transparent);
+  backdrop-filter: blur(16px); border-top: 1px solid var(--border);
+  display: flex; justify-content: space-around; padding: 0.55rem 0.4rem;
+}
+.bnav-item {
+  background: none; border: none; color: var(--muted); text-decoration: none;
+  font-size: 0.74rem; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 0.15rem; cursor: pointer;
+}
+.bnav-item:hover, .bnav-item.active { color: var(--accent-2); }
+footer { text-align: center; color: var(--muted); font-size: 0.84rem; padding: 2rem 1rem; border-top: 1px solid var(--border); margin-top: 2.5rem; }
+a { color: var(--accent-2); }
+</style>
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div id="progress-bar"></div>
+  <header>
+    <div class="nav-inner">
+      <a class="brand" href="../index.html"><span class="pulse-dot"></span>SmartPick Daily</a>
+      <div class="nav-links">
+        <a class="chip-btn" href="../index.html#builder">Setup Builder</a>
+        <button class="chip-btn" onclick="toggleTheme()">&#9788; Theme</button>
+      </div>
+    </div>
+  </header>
+  <main class="article-wrap">
+    <article class="glass-panel">
+      <span class="badge">Everyday Tech</span>
+      <h1 style="margin:0.5rem 0 0.25rem; font-size:clamp(1.6rem,3.5vw,2.2rem); line-height:1.18;">Best Budget Mechanical Keyboards for Coding and Daily Typing</h1>
+      <div class="meta">Updated 2026-12-01 &bull; 5 min read</div>
+      <svg viewBox="0 0 800 220" class="hero-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Everyday Tech visual">
+  <defs>
+    <linearGradient id="g12421420" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#3b82f6"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="220" rx="18" fill="url(#g12421420)"/>
+  <circle cx="280" cy="35" r="120" fill="#ffffff" fill-opacity="0.12"/>
+  <circle cx="520" cy="200" r="150" fill="#000000" fill-opacity="0.14"/>
+  <rect x="36" y="30" width="142" height="28" rx="14" fill="#ffffff" fill-opacity="0.22"/>
+  <text x="107" y="49" fill="#ffffff" font-family="system-ui,sans-serif" font-size="12" font-weight="800" text-anchor="middle">EVERYDAY TECH</text>
+  <text x="36" y="118" fill="#ffffff" font-family="system-ui,sans-serif" font-size="24" font-weight="800">Best Budget Mechanical Keyboards for Coding an...</text>
+  <text x="36" y="154" fill="#ffffff" fill-opacity="0.9" font-family="system-ui,sans-serif" font-size="14">SmartPick Studio &bull; Interactive Match Finder &bull; Honest Trade-Offs</text>
+</svg>
+      <div class="disclosure"><strong>Transparency Note:</strong> As an Amazon Associate, we earn from qualifying purchases at no extra cost to you.</div>
+      <div class="verdict-box"><strong>Quick Verdict:</strong> A solid mechanical keyboard under ₹5,000 delivers responsive typing without breaking the bank.</div>
+      <p style="font-size:1.05rem;">If you spend hours typing code or emails, a reliable keyboard can reduce fatigue and improve speed. Mechanical keyboards offer tactile feedback and durability, but premium models often carry steep price tags. This guide highlights the best budget-friendly options that balance performance and cost.</p>
+      <nav class="toc"><strong>Quick Jump</strong><ul><li><a href="#sec-0">Mechanical vs. Membrane: Why Switches Matter</a></li><li><a href="#sec-1">Key Factors to Evaluate on a Budget</a></li><li><a href="#top-picks">Comparison Table</a></li><li><a href="#faqs">FAQs</a></li></ul></nav>
+      
+        <div class="quiz-box">
+          <div style="font-size:0.76rem; font-weight:800; color:var(--accent); text-transform:uppercase; letter-spacing:0.05em;">Interactive 10-Second Finder</div>
+          <h3 style="margin:0.2rem 0 0.8rem;">Tap your priority to highlight your exact match:</h3>
+          <div style="margin-bottom:0.75rem;"><div style="font-weight:700; font-size:0.95rem;">What layout do you prefer?</div><div class="quiz-opts"><button type="button" class="quiz-btn" onclick="pickMatch(this,0,0)">Tenkeyless (TKL)</button><button type="button" class="quiz-btn" onclick="pickMatch(this,0,1)">Full‑Size with Numpad</button><button type="button" class="quiz-btn" onclick="pickMatch(this,0,2)">Hot‑Swappable</button></div></div><div style="margin-bottom:0.75rem;"><div style="font-weight:700; font-size:0.95rem;">Which feature matters most?</div><div class="quiz-opts"><button type="button" class="quiz-btn" onclick="pickMatch(this,1,0)">Portability</button><button type="button" class="quiz-btn" onclick="pickMatch(this,1,1)">Customizable lighting</button><button type="button" class="quiz-btn" onclick="pickMatch(this,1,2)">Switch flexibility</button></div></div>
+          <div id="quiz-result" style="margin-top:0.65rem; font-weight:800; color:var(--accent-2);"></div>
+        </div>
+      <section id="sec-0"><h2>Mechanical vs. Membrane: Why Switches Matter</h2><p>Mechanical switches provide distinct tactile or clicky feedback, helping you register keystrokes without bottom‑out fatigue. In contrast, membrane keyboards rely on a rubber dome, which can feel mushy and wear out faster.</p><p>For programmers, the consistent actuation force of mechanical switches reduces typing errors and speeds up navigation through code editors. Even for everyday typing, the audible or tactile cue can improve rhythm and comfort over long sessions.</p><ul><li>Choose a switch type that matches your feel (tactile, linear, clicky)</li><li>Prioritize key rollover for reliable multi‑key presses</li><li>Look for durable keycaps like PBT to resist shine</li></ul></section><section id="sec-1"><h2>Key Factors to Evaluate on a Budget</h2><p>1. **Layout** – Tenkeyless (TKL) saves desk space and often costs less, while full‑size offers a numeric keypad for data entry.
+2. **Switch Type** – Budget models usually feature generic equivalents of Cherry MX; test tactile vs. linear to see what feels right.
+3. **Build Quality** – A sturdy plastic case and metal plate add longevity without inflating price.</p><p>When shopping, filter by price range and read user photos to verify build claims. Remember that a slightly higher upfront cost can pay off in durability and typing comfort.</p><ul><li>Set a max budget (e.g., ₹5,000) before browsing</li><li>Check for USB‑C connectivity for future‑proofing</li><li>Verify warranty length for peace of mind</li></ul></section>
+      <h2 id="top-picks">Quick Comparison Table</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Option</th><th>Best For</th><th>Key Strength</th><th>Watch Out</th><th>Link</th></tr></thead>
+          <tbody><tr><td><strong>Compact TKL Mechanical Keyboard</strong></td><td>Best Budget</td><td>Small footprint, solid typing</td><td>No dedicated number pad</td><td><a href="https://www.amazon.in/s?k=budget+tenkeyless+mechanical+keyboard&amp;tag=Adesh00308-21" target="_blank" rel="nofollow sponsored noopener">View &rarr;</a></td></tr><tr><td><strong>Full‑Size Mechanical Keyboard with RGB</strong></td><td>Best Daily Driver</td><td>Full layout with lighting</td><td>RGB can be distracting</td><td><a href="https://www.amazon.in/s?k=budget+full+size+mechanical+keyboard+rgb&amp;tag=Adesh00308-21" target="_blank" rel="nofollow sponsored noopener">View &rarr;</a></td></tr><tr><td><strong>Hot‑Swappable Mechanical Keyboard</strong></td><td>Best Customizable</td><td>Switch flexibility, upgradeable</td><td>Higher base price</td><td><a href="https://www.amazon.in/s?k=budget+hot+swappable+mechanical+keyboard&amp;tag=Adesh00308-21" target="_blank" rel="nofollow sponsored noopener">View &rarr;</a></td></tr></tbody>
+        </table>
+      </div>
+      <h2>Top Practical Picks</h2>
+      <div class="rec-grid">
+        <div class="rec-card" id="rec-0">
+          <div>
+            <span class="match-tag">&#10024; Best Match For You</span>
+            <span class="badge">Best Budget</span>
+            <h3 style="margin:0.5rem 0 0.35rem;">Compact TKL Mechanical Keyboard</h3>
+            <p style="font-size:0.9rem; color:var(--muted); margin:0 0 0.55rem;">Delivers essential mechanical performance in a space‑saving form factor and stays well under the price ceiling.</p>
+            <ul style="padding-left:1rem; margin:0.4rem 0; font-size:0.85rem;"><li>&#10003; Affordable under ₹4,500</li><li>&#10003; Tactile or linear switch options</li><li>&#10007; Limited macro keys</li></ul>
+          </div>
+          <a class="btn" href="https://www.amazon.in/s?k=budget+tenkeyless+mechanical+keyboard&amp;tag=Adesh00308-21" target="_blank" rel="nofollow sponsored noopener">Check Options on Amazon &rarr;</a>
+        </div>
+        <div class="rec-card" id="rec-1">
+          <div>
+            <span class="match-tag">&#10024; Best Match For You</span>
+            <span class="badge">Best Daily Driver</span>
+            <h3 style="margin:0.5rem 0 0.35rem;">Full‑Size Mechanical Keyboard with RGB</h3>
+            <p style="font-size:0.9rem; color:var(--muted); margin:0 0 0.55rem;">Adds a full numeric keypad and eye‑catching RGB while keeping costs reasonable for everyday office use.</p>
+            <ul style="padding-left:1rem; margin:0.4rem 0; font-size:0.85rem;"><li>&#10003; Numeric keypad for spreadsheets</li><li>&#10003; Customizable backlight</li><li>&#10007; Slightly larger footprint</li></ul>
+          </div>
+          <a class="btn" href="https://www.amazon.in/s?k=budget+full+size+mechanical+keyboard+rgb&amp;tag=Adesh00308-21" target="_blank" rel="nofollow sponsored noopener">Check Options on Amazon &rarr;</a>
+        </div>
+        <div class="rec-card" id="rec-2">
+          <div>
+            <span class="match-tag">&#10024; Best Match For You</span>
+            <span class="badge">Best Customizable</span>
+            <h3 style="margin:0.5rem 0 0.35rem;">Hot‑Swappable Mechanical Keyboard</h3>
+            <p style="font-size:0.9rem; color:var(--muted); margin:0 0 0.55rem;">Allows you to change switches without soldering, extending the keyboard&#x27;s lifespan and letting you experiment with feel.</p>
+            <ul style="padding-left:1rem; margin:0.4rem 0; font-size:0.85rem;"><li>&#10003; Swap switches easily</li><li>&#10003; Future‑proof</li><li>&#10007; Base model a bit pricier</li></ul>
+          </div>
+          <a class="btn" href="https://www.amazon.in/s?k=budget+hot+swappable+mechanical+keyboard&amp;tag=Adesh00308-21" target="_blank" rel="nofollow sponsored noopener">Check Options on Amazon &rarr;</a>
+        </div></div>
+      <h2 id="faqs">Frequently Asked Questions</h2>
+      <div style='margin-bottom:1rem; padding-bottom:0.75rem; border-bottom:1px solid var(--border);'><strong>Do I need to buy a keyboard with RGB lighting?</strong><p style='margin:0.25rem 0 0; color:var(--muted);'>RGB is purely aesthetic; it doesn’t affect typing performance. Choose it only if you enjoy visual customization.</p></div><div style='margin-bottom:1rem; padding-bottom:0.75rem; border-bottom:1px solid var(--border);'><strong>Can I use a mechanical keyboard on a laptop without a USB‑C port?</strong><p style='margin:0.25rem 0 0; color:var(--muted);'>Yes—most budget keyboards come with a USB‑A cable or a detachable USB‑C cable that works with adapters.</p></div>
+      <div class="share-row">
+        <a class="share-btn" target="_blank" rel="noopener" href="https://wa.me/?text=Best+Budget+Mechanical+Keyboards+for+Coding+and+Daily+Typing+-+https%3A%2F%2FAadeshmasih0-glitch.github.io%2Fsmartpick-daily%2Fposts%2Fbest-budget-mechanical-keyboards-for-coding-and-daily-typing.html">Share on WhatsApp</a>
+        <button class="share-btn" onclick="navigator.clipboard.writeText(window.location.href); this.textContent='Copied!';">Copy Link</button>
+      </div>
+    </article>
+    <section style="margin-top:2rem;"><h2>More From SmartPick Studio</h2><div class="grid"><a href="organize-desk-cables-cleanly-on-a-tight-budget.html" class="card post-card" style="text-decoration:none; color:var(--text); padding:1rem;"><span class="badge">Workspace Gear</span><div style="font-weight:800; margin-top:0.45rem;">Organize Desk Cables Cleanly on a Tight Budget</div></a><a href="top-5-compact-power-banks-for-travel-and-emergency-backup-in-india.html" class="card post-card" style="text-decoration:none; color:var(--text); padding:1rem;"><span class="badge">Everyday Tech</span><div style="font-weight:800; margin-top:0.45rem;">Top 5 Compact Power Banks for Travel and Emergency Backup in India</div></a><a href="top-anti-theft-waterproof-laptop-backpacks-for-daily-office-commutes.html" class="card post-card" style="text-decoration:none; color:var(--text); padding:1rem;"><span class="badge">Bike &amp; Commute</span><div style="font-weight:800; margin-top:0.45rem;">Top Anti-Theft &amp; Waterproof Laptop Backpacks for Daily Office Commutes</div></a></div></section>
+  </main>
+  <nav class="bottom-nav">
+    <a class="bnav-item" href="../index.html">&#9889;<span>Studio</span></a>
+    <a class="bnav-item" href="../index.html#builder">&#128295;<span>Builder</span></a>
+    <a class="bnav-item" href="../index.html#battle">&#9876;&#65039;<span>Battle</span></a>
+    <a class="bnav-item active" href="../index.html#guides">&#128218;<span>Guides</span></a>
+  </nav>
+  <footer>&copy; 2026 SmartPick Daily Studio.</footer>
+  <script>
+const savedTheme = localStorage.getItem('sp_theme') || 'dark';
+document.documentElement.setAttribute('data-theme', savedTheme);
+function toggleTheme() {
+  const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', cur);
+  localStorage.setItem('sp_theme', cur);
+}
+window.addEventListener('scroll', () => {
+  const bar = document.getElementById('progress-bar');
+  if (!bar) return;
+  const h = document.documentElement;
+  const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight || 1)) * 100;
+  bar.style.width = Math.min(100, Math.max(0, pct)) + '%';
+});
+// Animated particle mesh background
+(function initParticles() {
+  const canvas = document.getElementById('bg-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let w, h, pts;
+  function resize() {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+    pts = Array.from({length: 28}, () => ({
+      x: Math.random() * w, y: Math.random() * h,
+      vx: (Math.random() - 0.5) * 0.45, vy: (Math.random() - 0.5) * 0.45,
+      r: 1.5 + Math.random() * 2.2
+    }));
+  }
+  resize();
+  window.addEventListener('resize', resize);
+  function loop() {
+    ctx.clearRect(0, 0, w, h);
+    for (let i = 0; i < pts.length; i++) {
+      const p = pts[i];
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0 || p.x > w) p.vx *= -1;
+      if (p.y < 0 || p.y > h) p.vy *= -1;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(56, 189, 248, 0.45)';
+      ctx.fill();
+      for (let j = i + 1; j < pts.length; j++) {
+        const q = pts[j];
+        const d = Math.hypot(p.x - q.x, p.y - q.y);
+        if (d < 130) {
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(q.x, q.y);
+          ctx.strokeStyle = 'rgba(20, 184, 166, ' + (0.14 * (1 - d / 130)) + ')';
+          ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+
+  function pickMatch(btn, qi, idx) {
+    btn.parentElement.querySelectorAll('.quiz-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    document.querySelectorAll('.rec-card').forEach(c => c.classList.remove('matched'));
+    const target = document.getElementById('rec-' + idx);
+    if (target) {
+      target.classList.add('matched');
+      const name = target.querySelector('h3')?.textContent || 'Top Pick';
+      document.getElementById('quiz-result').innerHTML = 'Best Match: <u>' + name + '</u> &mdash; <a href="#rec-' + idx + '">Jump to pick &darr;</a>';
+    }
+  }
+  </script>
+</body>
+</html>
