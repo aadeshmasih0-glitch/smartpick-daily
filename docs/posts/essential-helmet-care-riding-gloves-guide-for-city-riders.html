@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Essential Helmet Care &amp; Riding Gloves Guide for City Riders | SmartPick Daily</title><meta name="description" content="Discover practical tips for maintaining your bike helmet and choosing the right riding gloves for daily city commutes. Stay safe, comfortable, and stylish on every ride.">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How often should I replace my bike helmet?", "acceptedAnswer": {"@type": "Answer", "text": "Replace it every 3\u20115 years or after any impact, even if there are no visible cracks."}}, {"@type": "Question", "name": "Can I wash my riding gloves in a washing machine?", "acceptedAnswer": {"@type": "Answer", "text": "It\u2019s best to hand\u2011wash them with mild detergent and air\u2011dry to preserve padding and seams."}}, {"@type": "Question", "name": "Do foldable helmets meet safety certifications?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, reputable models meet ISI or CE standards; always check the certification label before buying."}}]}</script>
+  <style>
+:root {
+  --bg: #070b14;
+  --surface: rgba(17, 24, 39, 0.78);
+  --surface-solid: #111827;
+  --surface-2: rgba(30, 41, 59, 0.75);
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --accent: #14b8a6;
+  --accent-2: #38bdf8;
+  --accent-3: #a855f7;
+  --accent-soft: rgba(20, 184, 166, 0.16);
+  --border: rgba(148, 163, 184, 0.18);
+  --glow: 0 0 36px rgba(20, 184, 166, 0.22);
+}
+[data-theme="light"] {
+  --bg: #f1f5f9;
+  --surface: rgba(255, 255, 255, 0.88);
+  --surface-solid: #ffffff;
+  --surface-2: #f8fafc;
+  --text: #0f172a;
+  --muted: #475569;
+  --accent: #0f766e;
+  --accent-2: #0284c7;
+  --accent-3: #7c3aed;
+  --accent-soft: rgba(15, 118, 110, 0.12);
+  --border: rgba(15, 23, 42, 0.12);
+  --glow: 0 12px 30px rgba(15, 23, 42, 0.08);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  overflow-x: hidden;
+  padding-bottom: 76px;
+}
+#bg-canvas {
+  position: fixed; inset: 0; width: 100vw; height: 100vh;
+  z-index: -1; pointer-events: none; opacity: 0.75;
+}
+[data-theme="light"] #bg-canvas { opacity: 0.25; }
+#progress-bar {
+  position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
+  z-index: 999;
+}
+header {
+  position: sticky; top: 0; z-index: 60;
+  background: color-mix(in srgb, var(--surface-solid) 82%, transparent);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  padding: 0.85rem 1.2rem;
+}
+.nav-inner {
+  max-width: 1080px; margin: 0 auto;
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+}
+.brand {
+  font-size: 1.2rem; font-weight: 900; color: var(--text); text-decoration: none;
+  display: flex; align-items: center; gap: 0.5rem; letter-spacing: -0.02em;
+}
+.pulse-dot {
+  width: 10px; height: 10px; border-radius: 50%; background: var(--accent);
+  box-shadow: 0 0 12px var(--accent); animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.35); opacity: 0.65; }
+}
+.nav-links { display: flex; align-items: center; gap: 0.65rem; }
+.chip-btn {
+  background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+  padding: 0.42rem 0.8rem; border-radius: 999px; cursor: pointer; font-size: 0.82rem; font-weight: 700;
+  text-decoration: none; transition: transform 0.15s, border-color 0.15s;
+}
+.chip-btn:hover { transform: translateY(-1px); border-color: var(--accent); }
+.container { max-width: 1080px; margin: 1.5rem auto; padding: 0 1.1rem; }
+.article-wrap { max-width: 840px; margin: 1.5rem auto; padding: 0 1.1rem; }
+
+/* Hero Studio */
+.studio-hero {
+  position: relative; overflow: hidden;
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(15, 118, 110, 0.45) 55%, rgba(88, 28, 135, 0.42));
+  border: 1px solid var(--border); border-radius: 24px;
+  padding: 2rem 1.5rem; margin-bottom: 1.75rem; box-shadow: var(--glow);
+}
+[data-theme="light"] .studio-hero {
+  background: linear-gradient(135deg, #0f172a 0%, #0f766e 60%, #4338ca 100%);
+  color: #ffffff;
+}
+.studio-hero h1 {
+  margin: 0.5rem 0 0.6rem; font-size: clamp(1.8rem, 4.5vw, 2.8rem);
+  line-height: 1.1; letter-spacing: -0.03em; color: #ffffff;
+}
+.studio-hero p { margin: 0 0 1.25rem; color: rgba(255,255,255,0.86); max-width: 640px; font-size: 1rem; }
+.live-pill {
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.22);
+  color: #ffffff; padding: 0.28rem 0.75rem; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+}
+.hero-cta-row { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+.primary-btn {
+  background: linear-gradient(135deg, #14b8a6, #38bdf8); color: #04131a !important;
+  border: none; padding: 0.7rem 1.25rem; border-radius: 12px; font-weight: 800;
+  font-size: 0.92rem; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem;
+  box-shadow: 0 10px 24px rgba(20, 184, 166, 0.32); transition: transform 0.16s;
+}
+.primary-btn:hover { transform: translateY(-2px); }
+.ghost-btn {
+  background: rgba(255,255,255,0.12); color: #ffffff !important; border: 1px solid rgba(255,255,255,0.28);
+  padding: 0.7rem 1.15rem; border-radius: 12px; font-weight: 700; font-size: 0.92rem;
+  cursor: pointer; text-decoration: none;
+}
+
+/* Studio Sections & Glass Panels */
+.studio-section { margin-bottom: 2.25rem; scroll-margin-top: 80px; }
+.section-head {
+  display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap;
+  gap: 0.75rem; margin-bottom: 1rem;
+}
+.section-head h2 { margin: 0; font-size: 1.45rem; letter-spacing: -0.02em; }
+.section-sub { color: var(--muted); font-size: 0.9rem; margin: 0.15rem 0 0; }
+.glass-panel {
+  background: var(--surface); backdrop-filter: blur(14px);
+  border: 1px solid var(--border); border-radius: 20px; padding: 1.35rem;
+  box-shadow: var(--glow);
+}
+
+/* Interactive Setup Builder */
+.mode-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.1rem; }
+.mode-tab {
+  background: var(--surface-2); border: 1px solid var(--border); color: var(--muted);
+  padding: 0.5rem 0.95rem; border-radius: 12px; cursor: pointer; font-weight: 700; font-size: 0.86rem;
+  transition: all 0.15s;
+}
+.mode-tab.active {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #04131a; border-color: transparent;
+}
+.slider-row {
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;
+  margin-bottom: 0.65rem;
+}
+.budget-val {
+  font-size: 1.6rem; font-weight: 900;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+input[type="range"] {
+  width: 100%; accent-color: var(--accent); height: 8px; cursor: pointer; margin-bottom: 1.1rem;
+}
+.meter-track {
+  height: 10px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin-bottom: 1.1rem;
+  border: 1px solid var(--border);
+}
+.meter-fill {
+  height: 100%; width: 50%; background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
+  transition: width 0.25s ease;
+}
+.gear-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.85rem; }
+.gear-item {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px;
+  padding: 1rem; display: flex; flex-direction: column; justify-content: space-between;
+  transition: transform 0.18s, border-color 0.18s;
+}
+.gear-item:hover { transform: translateY(-3px); border-color: var(--accent); }
+.gear-price { font-size: 0.82rem; font-weight: 800; color: var(--accent-2); }
+
+/* Gear Battle Arena */
+.battle-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-top: 1rem; }
+.battle-card {
+  position: relative; background: var(--surface-2); border: 2px solid var(--border);
+  border-radius: 18px; padding: 1.35rem; cursor: pointer; text-align: left; color: var(--text);
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+.battle-card:hover { transform: translateY(-4px) scale(1.01); border-color: var(--accent-2); box-shadow: var(--glow); }
+.battle-tag { font-size: 0.75rem; font-weight: 800; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; }
+.dna-result {
+  margin-top: 1rem; padding: 1.1rem; border-radius: 14px;
+  background: var(--accent-soft); border: 1px solid var(--accent); display: none;
+}
+
+/* Guides Grid + 3D Tilt */
+.search-input {
+  width: 100%; max-width: 420px; background: var(--surface-2); border: 1px solid var(--border);
+  color: var(--text); padding: 0.65rem 1rem; border-radius: 12px; font-size: 0.92rem; outline: none;
+}
+.search-input:focus { border-color: var(--accent); }
+.pills { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0.85rem 0 1.2rem; }
+.pill {
+  background: var(--surface-2); border: 1px solid var(--border); color: var(--muted);
+  padding: 0.38rem 0.85rem; border-radius: 999px; cursor: pointer; font-size: 0.82rem; font-weight: 700;
+}
+.pill.active, .pill:hover { background: var(--accent); color: #04131a; border-color: var(--accent); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.15rem; }
+.card {
+  background: var(--surface); backdrop-filter: blur(12px);
+  border: 1px solid var(--border); border-radius: 18px; padding: 1.3rem;
+  display: flex; flex-direction: column; justify-content: space-between;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+  transform-style: preserve-3d;
+}
+.post-card:hover { border-color: var(--accent); box-shadow: var(--glow); }
+.badge {
+  display: inline-block; font-size: 0.72rem; font-weight: 800; color: var(--accent);
+  background: var(--accent-soft); padding: 0.2rem 0.6rem; border-radius: 999px;
+  text-transform: uppercase; letter-spacing: 0.04em; width: fit-content;
+}
+.meta { color: var(--muted); font-size: 0.83rem; margin: 0.4rem 0 0.75rem; }
+.btn {
+  display: inline-block; margin-top: 0.75rem; background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #04131a !important; text-decoration: none; padding: 0.58rem 0.95rem; border-radius: 10px;
+  font-weight: 800; font-size: 0.88rem; text-align: center;
+}
+.btn:hover { opacity: 0.92; }
+
+/* Article Specific */
+.hero-svg { width: 100%; height: auto; border-radius: 16px; margin: 0.75rem 0 1.2rem; display: block; }
+.verdict-box { background: var(--accent-soft); border-left: 4px solid var(--accent); padding: 1rem 1.2rem; border-radius: 12px; margin: 1.1rem 0; }
+.disclosure { background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.35); padding: 0.75rem 1rem; border-radius: 12px; font-size: 0.84rem; margin: 1rem 0; }
+.toc { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 1rem 1.2rem; margin: 1.1rem 0; }
+.toc a { color: var(--accent-2); text-decoration: none; font-size: 0.92rem; }
+.quiz-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 16px; padding: 1.2rem; margin: 1.4rem 0; }
+.quiz-opts { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.6rem; }
+.quiz-btn { background: var(--surface-solid); border: 1px solid var(--border); color: var(--text); padding: 0.5rem 0.9rem; border-radius: 10px; cursor: pointer; font-weight: 700; font-size: 0.86rem; }
+.quiz-btn.selected { background: var(--accent); color: #04131a; border-color: var(--accent); }
+.rec-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; margin: 1.2rem 0; }
+.rec-card { border: 2px solid var(--border); border-radius: 16px; padding: 1.15rem; background: var(--surface-2); display: flex; flex-direction: column; justify-content: space-between; }
+.rec-card.matched { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+.match-tag { display: none; background: var(--accent); color: #04131a; font-size: 0.72rem; font-weight: 800; padding: 0.2rem 0.55rem; border-radius: 6px; margin-bottom: 0.45rem; width: fit-content; }
+.rec-card.matched .match-tag { display: inline-block; }
+.table-wrap { overflow-x: auto; margin: 1.2rem 0; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+th, td { text-align: left; padding: 0.7rem; border-bottom: 1px solid var(--border); }
+th { background: var(--surface-2); font-weight: 800; }
+.share-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.4rem; }
+.share-btn { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); padding: 0.5rem 0.9rem; border-radius: 10px; text-decoration: none; font-size: 0.85rem; font-weight: 700; cursor: pointer; }
+
+/* AI Buddy Chat Drawer */
+.assistant-drawer {
+  position: fixed; bottom: 82px; right: 16px; width: min(390px, calc(100vw - 32px));
+  background: var(--surface-solid); border: 1px solid var(--border); border-radius: 20px;
+  box-shadow: 0 24px 55px rgba(0,0,0,0.45); z-index: 95; display: none; overflow: hidden;
+}
+.assistant-drawer.open { display: flex; flex-direction: column; }
+.drawer-head {
+  background: linear-gradient(135deg, #0f766e, #0284c7); color: #ffffff;
+  padding: 0.9rem 1rem; display: flex; justify-content: space-between; align-items: center; font-weight: 800;
+}
+.drawer-body { padding: 0.95rem; max-height: 320px; overflow-y: auto; font-size: 0.89rem; display: flex; flex-direction: column; gap: 0.65rem; }
+.msg-ai { background: var(--surface-2); border: 1px solid var(--border); padding: 0.7rem 0.85rem; border-radius: 14px 14px 14px 4px; }
+.msg-user { background: var(--accent-soft); border: 1px solid var(--accent); padding: 0.6rem 0.85rem; border-radius: 14px 14px 4px 14px; align-self: flex-end; }
+.quick-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0.5rem 0.9rem; border-top: 1px solid var(--border); }
+.quick-chip { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); font-size: 0.75rem; padding: 0.3rem 0.6rem; border-radius: 999px; cursor: pointer; }
+.drawer-input { display: flex; border-top: 1px solid var(--border); }
+.drawer-input input { flex: 1; border: none; padding: 0.8rem; background: var(--surface-solid); color: var(--text); outline: none; font-size: 0.9rem; }
+.drawer-input button { border: none; background: var(--accent); color: #04131a; padding: 0 1.1rem; font-weight: 800; cursor: pointer; }
+
+/* Mobile App Bottom Bar */
+.bottom-nav {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 80;
+  background: color-mix(in srgb, var(--surface-solid) 90%, transparent);
+  backdrop-filter: blur(16px); border-top: 1px solid var(--border);
+  display: flex; justify-content: space-around; padding: 0.55rem 0.4rem;
+}
+.bnav-item {
+  background: none; border: none; color: var(--muted); text-decoration: none;
+  font-size: 0.74rem; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 0.15rem; cursor: pointer;
+}
+.bnav-item:hover, .bnav-item.active { color: var(--accent-2); }
+footer { text-align: center; color: var(--muted); font-size: 0.84rem; padding: 2rem 1rem; border-top: 1px solid var(--border); margin-top: 2.5rem; }
+a { color: var(--accent-2); }
+</style>
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div id="progress-bar"></div>
+  <header>
+    <div class="nav-inner">
+      <a class="brand" href="../index.html"><span class="pulse-dot"></span>SmartPick Daily</a>
+      <div class="nav-links">
+        <a class="chip-btn" href="../index.html#builder">Setup Builder</a>
+        <button class="chip-btn" onclick="toggleTheme()">&#9788; Theme</button>
+      </div>
+    </div>
+  </header>
+  <main class="article-wrap">
+    <article class="glass-panel">
+      <span class="badge">Bike &amp; Commute</span>
+      <h1 style="margin:0.5rem 0 0.25rem; font-size:clamp(1.6rem,3.5vw,2.2rem); line-height:1.18;">Essential Helmet Care &amp; Riding Gloves Guide for City Riders</h1>
+      <div class="meta">Updated 2026-12-03 &bull; 5 min read</div>
+      <svg viewBox="0 0 800 220" class="hero-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bike &amp; Commute visual">
+  <defs>
+    <linearGradient id="g13403428" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#ef4444"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="220" rx="18" fill="url(#g13403428)"/>
+  <circle cx="208" cy="35" r="120" fill="#ffffff" fill-opacity="0.12"/>
+  <circle cx="668" cy="200" r="150" fill="#000000" fill-opacity="0.14"/>
+  <rect x="36" y="30" width="142" height="28" rx="14" fill="#ffffff" fill-opacity="0.22"/>
+  <text x="107" y="49" fill="#ffffff" font-family="system-ui,sans-serif" font-size="12" font-weight="800" text-anchor="middle">BIKE &amp; COMMUTE</text>
+  <text x="36" y="118" fill="#ffffff" font-family="system-ui,sans-serif" font-size="24" font-weight="800">Essential Helmet Care &amp; Riding Gloves Guide fo...</text>
+  <text x="36" y="154" fill="#ffffff" fill-opacity="0.9" font-family="system-ui,sans-serif" font-size="14">SmartPick Studio &bull; Interactive Match Finder &bull; Honest Trade-Offs</text>
+</svg>
+      <div class="disclosure"><strong>Transparency Note:</strong> As an Amazon Associate, we earn from qualifying purchases at no extra cost to you.</div>
+      <div class="verdict-box"><strong>Quick Verdict:</strong> Pick a well-ventilated helmet, a foldable backup, and all‑weather gloves to keep your commute safe and comfortable year‑round.</div>
+      <p style="font-size:1.05rem;">City riding demands gear that’s both protective and practical. Your helmet and gloves endure daily wear, rain, and the occasional bump, so proper care and smart choices matter. This guide walks you through maintenance basics and the best gear types for urban cyclists.</p>
+      <nav class="toc"><strong>Quick Jump</strong><ul><li><a href="#sec-0">Helmet Care Essentials</a></li><li><a href="#sec-1">Choosing the Right Riding Gloves</a></li><li><a href="#sec-2">Everyday Maintenance Routine</a></li><li><a href="#top-picks">Comparison Table</a></li><li><a href="#faqs">FAQs</a></li></ul></nav>
+      
+        <div class="quiz-box">
+          <div style="font-size:0.76rem; font-weight:800; color:var(--accent); text-transform:uppercase; letter-spacing:0.05em;">Interactive 10-Second Finder</div>
+          <h3 style="margin:0.2rem 0 0.8rem;">Tap your priority to highlight your exact match:</h3>
+          <div style="margin-bottom:0.75rem;"><div style="font-weight:700; font-size:0.95rem;">What’s your top priority when choosing a helmet?</div><div class="quiz-opts"><button type="button" class="quiz-btn" onclick="pickMatch(this,0,0)">Maximum airflow</button><button type="button" class="quiz-btn" onclick="pickMatch(this,0,1)">Portability &amp; storage</button><button type="button" class="quiz-btn" onclick="pickMatch(this,0,2)">All‑round protection</button></div></div><div style="margin-bottom:0.75rem;"><div style="font-weight:700; font-size:0.95rem;">What matters most in riding gloves?</div><div class="quiz-opts"><button type="button" class="quiz-btn" onclick="pickMatch(this,1,0)">Grip &amp; control</button><button type="button" class="quiz-btn" onclick="pickMatch(this,1,1)">Lightweight feel</button><button type="button" class="quiz-btn" onclick="pickMatch(this,1,2)">Weather resistance</button></div></div>
+          <div id="quiz-result" style="margin-top:0.65rem; font-weight:800; color:var(--accent-2);"></div>
+        </div>
+      <section id="sec-0"><h2>Helmet Care Essentials</h2><p>Regular cleaning removes grime that can degrade the helmet’s outer shell and inner lining. Use a mild soap solution and a soft cloth; avoid harsh chemicals that may weaken the materials.</p><p>Inspect the helmet weekly for cracks, dents, or loose straps. Even minor damage can compromise impact protection, so replace the helmet if you spot any structural issues.</p><p>Store your helmet in a cool, dry place away from direct sunlight. UV exposure can weaken the foam, reducing its ability to absorb shocks.</p><ul><li>Clean with mild soap and water weekly</li><li>Check for cracks or strap wear every ride</li><li>Store in a shaded, ventilated area</li></ul></section><section id="sec-1"><h2>Choosing the Right Riding Gloves</h2><p>Gloves protect your hands from abrasions, improve grip, and reduce fatigue on long rides. Look for breathable fabrics for summer and insulated, water‑resistant materials for monsoon seasons.</p><p>Fit matters: a snug but not tight glove ensures control without cutting circulation. Test the gloves on your bike; you should feel the brake levers clearly.</p><p>Maintenance is simple—hand‑wash with gentle detergent and air‑dry. Avoid machine washing, which can damage padding and seams.</p><ul><li>Select breathable or insulated material based on climate</li><li>Ensure a snug fit without restricting movement</li><li>Hand‑wash and air‑dry to preserve padding</li></ul></section><section id="sec-2"><h2>Everyday Maintenance Routine</h2><p>Create a quick pre‑ride checklist: helmet straps secured, visor clear, gloves free of debris. After each ride, wipe down both items to prevent buildup of sweat and grime.</p><p>Every month, apply a silicone‑based spray to helmet straps and glove palm areas to maintain grip and flexibility. This also helps repel water during rainy commutes.</p><p>Keep a small repair kit with adhesive patches and strap replacements. Small fixes on the go can extend the life of your gear and keep you riding safely.</p><ul><li>Pre‑ride: check straps, visor, glove condition</li><li>Monthly: silicone spray for straps and palms</li><li>Carry repair kit for on‑the‑spot fixes</li></ul></section>
+      <h2 id="top-picks">Quick Comparison Table</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Option</th><th>Best For</th><th>Key Strength</th><th>Watch Out</th><th>Link</th></tr></thead>
+          <tbody><tr><td><strong>Ventilated City Helmet</strong></td><td>Best Airflow</td><td>Excellent ventilation</td><td>Less wind protection</td><td><a href="https://www.amazon.in/s?k=city+bike+helmet&amp;tag=Adesh00308-21" target="_blank" rel="nofollow sponsored noopener">View &rarr;</a></td></tr><tr><td><strong>Compact Foldable Helmet</strong></td><td>Best Portable Option</td><td>Space‑saving design</td><td>Limited padding thickness</td><td><a href="https://www.amazon.in/s?k=foldable+commuter+helmet&amp;tag=Adesh00308-21" target="_blank" rel="nofollow sponsored noopener">View &rarr;</a></td></tr><tr><td><strong>All‑Weather Riding Gloves</strong></td><td>Best All‑Season Grip</td><td>Year‑round comfort</td><td>May feel bulkier in summer</td><td><a href="https://www.amazon.in/s?k=all+weather+riding+gloves&amp;tag=Adesh00308-21" target="_blank" rel="nofollow sponsored noopener">View &rarr;</a></td></tr></tbody>
+        </table>
+      </div>
+      <h2>Top Practical Picks</h2>
+      <div class="rec-grid">
+        <div class="rec-card" id="rec-0">
+          <div>
+            <span class="match-tag">&#10024; Best Match For You</span>
+            <span class="badge">Best Airflow</span>
+            <h3 style="margin:0.5rem 0 0.35rem;">Ventilated City Helmet</h3>
+            <p style="font-size:0.9rem; color:var(--muted); margin:0 0 0.55rem;">Designed with large vents and moisture‑wicking liners, it keeps heads cool in traffic heat while meeting safety standards.</p>
+            <ul style="padding-left:1rem; margin:0.4rem 0; font-size:0.85rem;"><li>&#10003; High airflow</li><li>&#10003; Lightweight</li><li>&#10007; Reduced noise reduction</li></ul>
+          </div>
+          <a class="btn" href="https://www.amazon.in/s?k=city+bike+helmet&amp;tag=Adesh00308-21" target="_blank" rel="nofollow sponsored noopener">Check Options on Amazon &rarr;</a>
+        </div>
+        <div class="rec-card" id="rec-1">
+          <div>
+            <span class="match-tag">&#10024; Best Match For You</span>
+            <span class="badge">Best Portable Option</span>
+            <h3 style="margin:0.5rem 0 0.35rem;">Compact Foldable Helmet</h3>
+            <p style="font-size:0.9rem; color:var(--muted); margin:0 0 0.55rem;">Collapsible frame and detachable padding let you tuck it in a backpack, perfect for multimodal commuters.</p>
+            <ul style="padding-left:1rem; margin:0.4rem 0; font-size:0.85rem;"><li>&#10003; Fits in bags</li><li>&#10003; Easy to store</li><li>&#10007; Slightly lower impact rating</li></ul>
+          </div>
+          <a class="btn" href="https://www.amazon.in/s?k=foldable+commuter+helmet&amp;tag=Adesh00308-21" target="_blank" rel="nofollow sponsored noopener">Check Options on Amazon &rarr;</a>
+        </div>
+        <div class="rec-card" id="rec-2">
+          <div>
+            <span class="match-tag">&#10024; Best Match For You</span>
+            <span class="badge">Best All‑Season Grip</span>
+            <h3 style="margin:0.5rem 0 0.35rem;">All‑Weather Riding Gloves</h3>
+            <p style="font-size:0.9rem; color:var(--muted); margin:0 0 0.55rem;">Combines water‑resistant outer shell with breathable mesh and reinforced palm pads for grip in rain or heat.</p>
+            <ul style="padding-left:1rem; margin:0.4rem 0; font-size:0.85rem;"><li>&#10003; Water‑resistant</li><li>&#10003; Enhanced grip</li><li>&#10007; Slightly thicker</li></ul>
+          </div>
+          <a class="btn" href="https://www.amazon.in/s?k=all+weather+riding+gloves&amp;tag=Adesh00308-21" target="_blank" rel="nofollow sponsored noopener">Check Options on Amazon &rarr;</a>
+        </div></div>
+      <h2 id="faqs">Frequently Asked Questions</h2>
+      <div style='margin-bottom:1rem; padding-bottom:0.75rem; border-bottom:1px solid var(--border);'><strong>How often should I replace my bike helmet?</strong><p style='margin:0.25rem 0 0; color:var(--muted);'>Replace it every 3‑5 years or after any impact, even if there are no visible cracks.</p></div><div style='margin-bottom:1rem; padding-bottom:0.75rem; border-bottom:1px solid var(--border);'><strong>Can I wash my riding gloves in a washing machine?</strong><p style='margin:0.25rem 0 0; color:var(--muted);'>It’s best to hand‑wash them with mild detergent and air‑dry to preserve padding and seams.</p></div><div style='margin-bottom:1rem; padding-bottom:0.75rem; border-bottom:1px solid var(--border);'><strong>Do foldable helmets meet safety certifications?</strong><p style='margin:0.25rem 0 0; color:var(--muted);'>Yes, reputable models meet ISI or CE standards; always check the certification label before buying.</p></div>
+      <div class="share-row">
+        <a class="share-btn" target="_blank" rel="noopener" href="https://wa.me/?text=Essential+Helmet+Care+%26+Riding+Gloves+Guide+for+City+Riders+-+https%3A%2F%2FAadeshmasih0-glitch.github.io%2Fsmartpick-daily%2Fposts%2Fessential-helmet-care-riding-gloves-guide-for-city-riders.html">Share on WhatsApp</a>
+        <button class="share-btn" onclick="navigator.clipboard.writeText(window.location.href); this.textContent='Copied!';">Copy Link</button>
+      </div>
+    </article>
+    <section style="margin-top:2rem;"><h2>More From SmartPick Studio</h2><div class="grid"><a href="best-budget-mechanical-keyboards-for-coding-and-daily-typing.html" class="card post-card" style="text-decoration:none; color:var(--text); padding:1rem;"><span class="badge">Everyday Tech</span><div style="font-weight:800; margin-top:0.45rem;">Best Budget Mechanical Keyboards for Coding and Daily Typing</div></a><a href="organize-desk-cables-cleanly-on-a-tight-budget.html" class="card post-card" style="text-decoration:none; color:var(--text); padding:1rem;"><span class="badge">Workspace Gear</span><div style="font-weight:800; margin-top:0.45rem;">Organize Desk Cables Cleanly on a Tight Budget</div></a><a href="top-5-compact-power-banks-for-travel-and-emergency-backup-in-india.html" class="card post-card" style="text-decoration:none; color:var(--text); padding:1rem;"><span class="badge">Everyday Tech</span><div style="font-weight:800; margin-top:0.45rem;">Top 5 Compact Power Banks for Travel and Emergency Backup in India</div></a></div></section>
+  </main>
+  <nav class="bottom-nav">
+    <a class="bnav-item" href="../index.html">&#9889;<span>Studio</span></a>
+    <a class="bnav-item" href="../index.html#builder">&#128295;<span>Builder</span></a>
+    <a class="bnav-item" href="../index.html#battle">&#9876;&#65039;<span>Battle</span></a>
+    <a class="bnav-item active" href="../index.html#guides">&#128218;<span>Guides</span></a>
+  </nav>
+  <footer>&copy; 2026 SmartPick Daily Studio.</footer>
+  <script>
+const savedTheme = localStorage.getItem('sp_theme') || 'dark';
+document.documentElement.setAttribute('data-theme', savedTheme);
+function toggleTheme() {
+  const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', cur);
+  localStorage.setItem('sp_theme', cur);
+}
+window.addEventListener('scroll', () => {
+  const bar = document.getElementById('progress-bar');
+  if (!bar) return;
+  const h = document.documentElement;
+  const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight || 1)) * 100;
+  bar.style.width = Math.min(100, Math.max(0, pct)) + '%';
+});
+// Animated particle mesh background
+(function initParticles() {
+  const canvas = document.getElementById('bg-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let w, h, pts;
+  function resize() {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+    pts = Array.from({length: 28}, () => ({
+      x: Math.random() * w, y: Math.random() * h,
+      vx: (Math.random() - 0.5) * 0.45, vy: (Math.random() - 0.5) * 0.45,
+      r: 1.5 + Math.random() * 2.2
+    }));
+  }
+  resize();
+  window.addEventListener('resize', resize);
+  function loop() {
+    ctx.clearRect(0, 0, w, h);
+    for (let i = 0; i < pts.length; i++) {
+      const p = pts[i];
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0 || p.x > w) p.vx *= -1;
+      if (p.y < 0 || p.y > h) p.vy *= -1;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(56, 189, 248, 0.45)';
+      ctx.fill();
+      for (let j = i + 1; j < pts.length; j++) {
+        const q = pts[j];
+        const d = Math.hypot(p.x - q.x, p.y - q.y);
+        if (d < 130) {
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(q.x, q.y);
+          ctx.strokeStyle = 'rgba(20, 184, 166, ' + (0.14 * (1 - d / 130)) + ')';
+          ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+
+  function pickMatch(btn, qi, idx) {
+    btn.parentElement.querySelectorAll('.quiz-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    document.querySelectorAll('.rec-card').forEach(c => c.classList.remove('matched'));
+    const target = document.getElementById('rec-' + idx);
+    if (target) {
+      target.classList.add('matched');
+      const name = target.querySelector('h3')?.textContent || 'Top Pick';
+      document.getElementById('quiz-result').innerHTML = 'Best Match: <u>' + name + '</u> &mdash; <a href="#rec-' + idx + '">Jump to pick &darr;</a>';
+    }
+  }
+  </script>
+</body>
+</html>
