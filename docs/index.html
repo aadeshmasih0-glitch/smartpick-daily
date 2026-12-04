@@ -1,37 +1,21 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SmartPick Daily — Interactive AI Gear Studio</title>
+  <title>SmartPick Daily — Free Indian Calculators &amp; Honest Buying Guides</title>
   <meta name="description" content="Practical, honest guides on everyday tech, workspace gear, and smart essentials.">
   <style>
 :root {
-  --bg: #070b14;
-  --surface: rgba(17, 24, 39, 0.78);
-  --surface-solid: #111827;
-  --surface-2: rgba(30, 41, 59, 0.75);
-  --text: #f8fafc;
-  --muted: #94a3b8;
-  --accent: #14b8a6;
-  --accent-2: #38bdf8;
-  --accent-3: #a855f7;
-  --accent-soft: rgba(20, 184, 166, 0.16);
-  --border: rgba(148, 163, 184, 0.18);
-  --glow: 0 0 36px rgba(20, 184, 166, 0.22);
-}
-[data-theme="light"] {
-  --bg: #f1f5f9;
-  --surface: rgba(255, 255, 255, 0.88);
-  --surface-solid: #ffffff;
-  --surface-2: #f8fafc;
-  --text: #0f172a;
-  --muted: #475569;
-  --accent: #0f766e;
-  --accent-2: #0284c7;
-  --accent-3: #7c3aed;
-  --accent-soft: rgba(15, 118, 110, 0.12);
-  --border: rgba(15, 23, 42, 0.12);
-  --glow: 0 12px 30px rgba(15, 23, 42, 0.08);
+  --bg: #f8fafc;
+  --white: #ffffff;
+  --navy: #0f2942;
+  --navy-2: #163a5c;
+  --teal: #0d9488;
+  --teal-soft: #f0fdfa;
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --shadow: 0 1px 3px rgba(15, 41, 66, 0.06), 0 4px 14px rgba(15, 41, 66, 0.04);
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -41,591 +25,490 @@ body {
   background: var(--bg);
   color: var(--text);
   line-height: 1.65;
-  overflow-x: hidden;
-  padding-bottom: 76px;
+  -webkit-font-smoothing: antialiased;
 }
-#bg-canvas {
-  position: fixed; inset: 0; width: 100vw; height: 100vh;
-  z-index: -1; pointer-events: none; opacity: 0.75;
-}
-[data-theme="light"] #bg-canvas { opacity: 0.25; }
-#progress-bar {
-  position: fixed; top: 0; left: 0; height: 3px; width: 0%;
-  background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
-  z-index: 999;
-}
-header {
-  position: sticky; top: 0; z-index: 60;
-  background: color-mix(in srgb, var(--surface-solid) 82%, transparent);
-  backdrop-filter: blur(16px);
+a { color: var(--navy); }
+
+/* Header */
+.topbar {
+  background: var(--white);
   border-bottom: 1px solid var(--border);
-  padding: 0.85rem 1.2rem;
+  position: sticky; top: 0; z-index: 50;
 }
-.nav-inner {
-  max-width: 1080px; margin: 0 auto;
-  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
-}
-.brand {
-  font-size: 1.2rem; font-weight: 900; color: var(--text); text-decoration: none;
-  display: flex; align-items: center; gap: 0.5rem; letter-spacing: -0.02em;
-}
-.pulse-dot {
-  width: 10px; height: 10px; border-radius: 50%; background: var(--accent);
-  box-shadow: 0 0 12px var(--accent); animation: pulse 2s infinite;
-}
-@keyframes pulse {
-  0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.35); opacity: 0.65; }
-}
-.nav-links { display: flex; align-items: center; gap: 0.65rem; }
-.chip-btn {
-  background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
-  padding: 0.42rem 0.8rem; border-radius: 999px; cursor: pointer; font-size: 0.82rem; font-weight: 700;
-  text-decoration: none; transition: transform 0.15s, border-color 0.15s;
-}
-.chip-btn:hover { transform: translateY(-1px); border-color: var(--accent); }
-.container { max-width: 1080px; margin: 1.5rem auto; padding: 0 1.1rem; }
-.article-wrap { max-width: 840px; margin: 1.5rem auto; padding: 0 1.1rem; }
-
-/* Hero Studio */
-.studio-hero {
-  position: relative; overflow: hidden;
-  background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(15, 118, 110, 0.45) 55%, rgba(88, 28, 135, 0.42));
-  border: 1px solid var(--border); border-radius: 24px;
-  padding: 2rem 1.5rem; margin-bottom: 1.75rem; box-shadow: var(--glow);
-}
-[data-theme="light"] .studio-hero {
-  background: linear-gradient(135deg, #0f172a 0%, #0f766e 60%, #4338ca 100%);
-  color: #ffffff;
-}
-.studio-hero h1 {
-  margin: 0.5rem 0 0.6rem; font-size: clamp(1.8rem, 4.5vw, 2.8rem);
-  line-height: 1.1; letter-spacing: -0.03em; color: #ffffff;
-}
-.studio-hero p { margin: 0 0 1.25rem; color: rgba(255,255,255,0.86); max-width: 640px; font-size: 1rem; }
-.live-pill {
-  display: inline-flex; align-items: center; gap: 0.45rem;
-  background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.22);
-  color: #ffffff; padding: 0.28rem 0.75rem; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
-}
-.hero-cta-row { display: flex; flex-wrap: wrap; gap: 0.65rem; }
-.primary-btn {
-  background: linear-gradient(135deg, #14b8a6, #38bdf8); color: #04131a !important;
-  border: none; padding: 0.7rem 1.25rem; border-radius: 12px; font-weight: 800;
-  font-size: 0.92rem; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem;
-  box-shadow: 0 10px 24px rgba(20, 184, 166, 0.32); transition: transform 0.16s;
-}
-.primary-btn:hover { transform: translateY(-2px); }
-.ghost-btn {
-  background: rgba(255,255,255,0.12); color: #ffffff !important; border: 1px solid rgba(255,255,255,0.28);
-  padding: 0.7rem 1.15rem; border-radius: 12px; font-weight: 700; font-size: 0.92rem;
-  cursor: pointer; text-decoration: none;
-}
-
-/* Studio Sections & Glass Panels */
-.studio-section { margin-bottom: 2.25rem; scroll-margin-top: 80px; }
-.section-head {
-  display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap;
-  gap: 0.75rem; margin-bottom: 1rem;
-}
-.section-head h2 { margin: 0; font-size: 1.45rem; letter-spacing: -0.02em; }
-.section-sub { color: var(--muted); font-size: 0.9rem; margin: 0.15rem 0 0; }
-.glass-panel {
-  background: var(--surface); backdrop-filter: blur(14px);
-  border: 1px solid var(--border); border-radius: 20px; padding: 1.35rem;
-  box-shadow: var(--glow);
-}
-
-/* Interactive Setup Builder */
-.mode-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.1rem; }
-.mode-tab {
-  background: var(--surface-2); border: 1px solid var(--border); color: var(--muted);
-  padding: 0.5rem 0.95rem; border-radius: 12px; cursor: pointer; font-weight: 700; font-size: 0.86rem;
-  transition: all 0.15s;
-}
-.mode-tab.active {
-  background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #04131a; border-color: transparent;
-}
-.slider-row {
+.topbar-inner {
+  max-width: 1080px; margin: 0 auto; padding: 0.85rem 1.25rem;
   display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;
-  margin-bottom: 0.65rem;
 }
-.budget-val {
-  font-size: 1.6rem; font-weight: 900;
-  background: linear-gradient(90deg, var(--accent), var(--accent-2));
-  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+.logo {
+  display: flex; align-items: center; gap: 0.55rem;
+  text-decoration: none; color: var(--navy); font-weight: 800; font-size: 1.2rem; letter-spacing: -0.02em;
 }
-input[type="range"] {
-  width: 100%; accent-color: var(--accent); height: 8px; cursor: pointer; margin-bottom: 1.1rem;
+.logo-mark {
+  width: 30px; height: 30px; border-radius: 7px; background: var(--navy); color: #ffffff;
+  display: inline-flex; align-items: center; justify-content: center; font-size: 0.95rem; font-weight: 900;
 }
-.meter-track {
-  height: 10px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin-bottom: 1.1rem;
-  border: 1px solid var(--border);
+.nav { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; }
+.nav a {
+  text-decoration: none; color: var(--muted); font-size: 0.9rem; font-weight: 600;
 }
-.meter-fill {
-  height: 100%; width: 50%; background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
-  transition: width 0.25s ease;
-}
-.gear-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.85rem; }
-.gear-item {
-  background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px;
-  padding: 1rem; display: flex; flex-direction: column; justify-content: space-between;
-  transition: transform 0.18s, border-color 0.18s;
-}
-.gear-item:hover { transform: translateY(-3px); border-color: var(--accent); }
-.gear-price { font-size: 0.82rem; font-weight: 800; color: var(--accent-2); }
+.nav a:hover { color: var(--navy); }
 
-/* Gear Battle Arena */
-.battle-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-top: 1rem; }
-.battle-card {
-  position: relative; background: var(--surface-2); border: 2px solid var(--border);
-  border-radius: 18px; padding: 1.35rem; cursor: pointer; text-align: left; color: var(--text);
-  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+/* Hero */
+.hero {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  padding: 2.25rem 1.25rem 2rem;
 }
-.battle-card:hover { transform: translateY(-4px) scale(1.01); border-color: var(--accent-2); box-shadow: var(--glow); }
-.battle-tag { font-size: 0.75rem; font-weight: 800; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; }
-.dna-result {
-  margin-top: 1rem; padding: 1.1rem; border-radius: 14px;
-  background: var(--accent-soft); border: 1px solid var(--accent); display: none;
+.hero-inner { max-width: 1080px; margin: 0 auto; }
+.hero-kicker {
+  display: inline-block; font-size: 0.78rem; font-weight: 700; color: var(--teal);
+  background: var(--teal-soft); padding: 0.25rem 0.65rem; border-radius: 999px; margin-bottom: 0.75rem;
 }
+.hero h1 {
+  margin: 0 0 0.6rem; font-size: clamp(1.65rem, 3.6vw, 2.35rem);
+  color: var(--navy); line-height: 1.2; letter-spacing: -0.025em; max-width: 720px;
+}
+.hero p { margin: 0 0 1.25rem; color: var(--muted); max-width: 660px; font-size: 1rem; }
+.trust-strip {
+  display: flex; flex-wrap: wrap; gap: 1.25rem; font-size: 0.84rem; color: var(--muted); font-weight: 600;
+}
+.trust-strip span::before { content: "✓ "; color: var(--teal); font-weight: 800; }
 
-/* Guides Grid + 3D Tilt */
-.search-input {
-  width: 100%; max-width: 420px; background: var(--surface-2); border: 1px solid var(--border);
-  color: var(--text); padding: 0.65rem 1rem; border-radius: 12px; font-size: 0.92rem; outline: none;
+/* Main Container */
+.container { max-width: 1080px; margin: 2rem auto; padding: 0 1.25rem; }
+.article-container { max-width: 780px; margin: 2rem auto; padding: 0 1.25rem; }
+.section-title {
+  display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap;
+  gap: 0.75rem; margin: 0 0 1rem;
 }
-.search-input:focus { border-color: var(--accent); }
-.pills { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0.85rem 0 1.2rem; }
-.pill {
-  background: var(--surface-2); border: 1px solid var(--border); color: var(--muted);
-  padding: 0.38rem 0.85rem; border-radius: 999px; cursor: pointer; font-size: 0.82rem; font-weight: 700;
-}
-.pill.active, .pill:hover { background: var(--accent); color: #04131a; border-color: var(--accent); }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.15rem; }
-.card {
-  background: var(--surface); backdrop-filter: blur(12px);
-  border: 1px solid var(--border); border-radius: 18px; padding: 1.3rem;
-  display: flex; flex-direction: column; justify-content: space-between;
-  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
-  transform-style: preserve-3d;
-}
-.post-card:hover { border-color: var(--accent); box-shadow: var(--glow); }
-.badge {
-  display: inline-block; font-size: 0.72rem; font-weight: 800; color: var(--accent);
-  background: var(--accent-soft); padding: 0.2rem 0.6rem; border-radius: 999px;
-  text-transform: uppercase; letter-spacing: 0.04em; width: fit-content;
-}
-.meta { color: var(--muted); font-size: 0.83rem; margin: 0.4rem 0 0.75rem; }
-.btn {
-  display: inline-block; margin-top: 0.75rem; background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  color: #04131a !important; text-decoration: none; padding: 0.58rem 0.95rem; border-radius: 10px;
-  font-weight: 800; font-size: 0.88rem; text-align: center;
-}
-.btn:hover { opacity: 0.92; }
+.section-title h2 { margin: 0; font-size: 1.35rem; color: var(--navy); letter-spacing: -0.015em; }
+.section-title p { margin: 0; font-size: 0.88rem; color: var(--muted); }
 
-/* Article Specific */
-.hero-svg { width: 100%; height: auto; border-radius: 16px; margin: 0.75rem 0 1.2rem; display: block; }
-.verdict-box { background: var(--accent-soft); border-left: 4px solid var(--accent); padding: 1rem 1.2rem; border-radius: 12px; margin: 1.1rem 0; }
-.disclosure { background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.35); padding: 0.75rem 1rem; border-radius: 12px; font-size: 0.84rem; margin: 1rem 0; }
-.toc { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 1rem 1.2rem; margin: 1.1rem 0; }
-.toc a { color: var(--accent-2); text-decoration: none; font-size: 0.92rem; }
-.quiz-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 16px; padding: 1.2rem; margin: 1.4rem 0; }
-.quiz-opts { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.6rem; }
-.quiz-btn { background: var(--surface-solid); border: 1px solid var(--border); color: var(--text); padding: 0.5rem 0.9rem; border-radius: 10px; cursor: pointer; font-weight: 700; font-size: 0.86rem; }
-.quiz-btn.selected { background: var(--accent); color: #04131a; border-color: var(--accent); }
-.rec-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; margin: 1.2rem 0; }
-.rec-card { border: 2px solid var(--border); border-radius: 16px; padding: 1.15rem; background: var(--surface-2); display: flex; flex-direction: column; justify-content: space-between; }
-.rec-card.matched { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
-.match-tag { display: none; background: var(--accent); color: #04131a; font-size: 0.72rem; font-weight: 800; padding: 0.2rem 0.55rem; border-radius: 6px; margin-bottom: 0.45rem; width: fit-content; }
-.rec-card.matched .match-tag { display: inline-block; }
-.table-wrap { overflow-x: auto; margin: 1.2rem 0; }
-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-th, td { text-align: left; padding: 0.7rem; border-bottom: 1px solid var(--border); }
-th { background: var(--surface-2); font-weight: 800; }
-.share-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.4rem; }
-.share-btn { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); padding: 0.5rem 0.9rem; border-radius: 10px; text-decoration: none; font-size: 0.85rem; font-weight: 700; cursor: pointer; }
+/* Live Calculators Hub */
+.tool-card {
+  background: var(--white); border: 1px solid var(--border); border-radius: 12px;
+  box-shadow: var(--shadow); overflow: hidden; margin-bottom: 2.5rem;
+}
+.tool-tabs {
+  display: flex; border-bottom: 1px solid var(--border); background: #f1f5f9; overflow-x: auto;
+}
+.tool-tab {
+  flex: 1; min-width: 170px; background: none; border: none; border-bottom: 3px solid transparent;
+  padding: 0.95rem 1rem; font-size: 0.9rem; font-weight: 700; color: var(--muted); cursor: pointer;
+  white-space: nowrap;
+}
+.tool-tab.active { background: var(--white); color: var(--navy); border-bottom-color: var(--teal); }
+.tool-body { padding: 1.5rem; }
+.calc-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 1.5rem; align-items: start; }
+@media (max-width: 760px) { .calc-grid { grid-template-columns: 1fr; } }
+.field { margin-bottom: 1rem; }
+.field label { display: block; font-size: 0.84rem; font-weight: 700; color: var(--navy); margin-bottom: 0.35rem; }
+.field input, .field select {
+  width: 100%; padding: 0.65rem 0.85rem; border: 1px solid #cbd5e1; border-radius: 8px;
+  font-size: 0.95rem; color: var(--text); background: var(--white); outline: none;
+}
+.field input:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.12); }
+.result-box {
+  background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem;
+}
+.result-big { font-size: 2rem; font-weight: 800; color: var(--navy); line-height: 1.15; margin: 0.2rem 0 0.75rem; }
+.result-row {
+  display: flex; justify-content: space-between; font-size: 0.9rem;
+  padding: 0.45rem 0; border-top: 1px solid var(--border);
+}
+.result-tip {
+  margin-top: 0.85rem; padding: 0.7rem 0.85rem; background: var(--teal-soft);
+  border-radius: 8px; font-size: 0.84rem; color: #115e59;
+}
+.check-item {
+  display: flex; justify-content: space-between; align-items: center; gap: 0.75rem;
+  padding: 0.6rem 0; border-bottom: 1px solid var(--border); font-size: 0.9rem;
+}
+.check-item label { display: flex; align-items: center; gap: 0.55rem; cursor: pointer; font-weight: 600; }
 
-/* AI Buddy Chat Drawer */
-.assistant-drawer {
-  position: fixed; bottom: 82px; right: 16px; width: min(390px, calc(100vw - 32px));
-  background: var(--surface-solid); border: 1px solid var(--border); border-radius: 20px;
-  box-shadow: 0 24px 55px rgba(0,0,0,0.45); z-index: 95; display: none; overflow: hidden;
+/* Guides Section */
+.filter-bar {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+  gap: 0.75rem; margin-bottom: 1.15rem;
 }
-.assistant-drawer.open { display: flex; flex-direction: column; }
-.drawer-head {
-  background: linear-gradient(135deg, #0f766e, #0284c7); color: #ffffff;
-  padding: 0.9rem 1rem; display: flex; justify-content: space-between; align-items: center; font-weight: 800;
+.filter-pills { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.fpill {
+  background: var(--white); border: 1px solid var(--border); color: var(--muted);
+  padding: 0.4rem 0.85rem; border-radius: 999px; font-size: 0.84rem; font-weight: 600; cursor: pointer;
 }
-.drawer-body { padding: 0.95rem; max-height: 320px; overflow-y: auto; font-size: 0.89rem; display: flex; flex-direction: column; gap: 0.65rem; }
-.msg-ai { background: var(--surface-2); border: 1px solid var(--border); padding: 0.7rem 0.85rem; border-radius: 14px 14px 14px 4px; }
-.msg-user { background: var(--accent-soft); border: 1px solid var(--accent); padding: 0.6rem 0.85rem; border-radius: 14px 14px 4px 14px; align-self: flex-end; }
-.quick-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0.5rem 0.9rem; border-top: 1px solid var(--border); }
-.quick-chip { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); font-size: 0.75rem; padding: 0.3rem 0.6rem; border-radius: 999px; cursor: pointer; }
-.drawer-input { display: flex; border-top: 1px solid var(--border); }
-.drawer-input input { flex: 1; border: none; padding: 0.8rem; background: var(--surface-solid); color: var(--text); outline: none; font-size: 0.9rem; }
-.drawer-input button { border: none; background: var(--accent); color: #04131a; padding: 0 1.1rem; font-weight: 800; cursor: pointer; }
+.fpill.active { background: var(--navy); color: #ffffff; border-color: var(--navy); }
+.search-box {
+  padding: 0.5rem 0.85rem; border: 1px solid #cbd5e1; border-radius: 8px;
+  font-size: 0.88rem; width: 240px; outline: none; background: var(--white);
+}
+.search-box:focus { border-color: var(--teal); }
+.guides-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.15rem; }
+.guide-card {
+  background: var(--white); border: 1px solid var(--border); border-radius: 10px;
+  padding: 1.3rem; box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: space-between;
+  transition: border-color 0.15s, transform 0.15s;
+}
+.guide-card:hover { border-color: var(--teal); transform: translateY(-2px); }
+.cat-tag {
+  display: inline-block; font-size: 0.74rem; font-weight: 700; color: var(--teal);
+  text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.4rem;
+}
+.guide-card h3 { margin: 0 0 0.45rem; font-size: 1.08rem; line-height: 1.35; color: var(--navy); }
+.guide-card h3 a { text-decoration: none; color: inherit; }
+.guide-card p { margin: 0 0 1rem; font-size: 0.89rem; color: var(--muted); }
+.card-foot {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 0.82rem; color: var(--muted); padding-top: 0.75rem; border-top: 1px solid var(--border);
+}
+.read-cta { color: var(--navy); font-weight: 700; text-decoration: none; }
+.read-cta:hover { color: var(--teal); }
 
-/* Mobile App Bottom Bar */
-.bottom-nav {
-  position: fixed; bottom: 0; left: 0; right: 0; z-index: 80;
-  background: color-mix(in srgb, var(--surface-solid) 90%, transparent);
-  backdrop-filter: blur(16px); border-top: 1px solid var(--border);
-  display: flex; justify-content: space-around; padding: 0.55rem 0.4rem;
+/* Article Styles */
+.paper {
+  background: var(--white); border: 1px solid var(--border); border-radius: 12px;
+  padding: 1.75rem; box-shadow: var(--shadow);
 }
-.bnav-item {
-  background: none; border: none; color: var(--muted); text-decoration: none;
-  font-size: 0.74rem; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 0.15rem; cursor: pointer;
+.paper h1 { margin: 0.35rem 0 0.55rem; font-size: clamp(1.6rem, 3.5vw, 2.15rem); color: var(--navy); line-height: 1.22; }
+.paper h2 { margin: 1.85rem 0 0.6rem; font-size: 1.3rem; color: var(--navy); padding-top: 0.75rem; border-top: 1px solid var(--border); }
+.disclosure-bar {
+  font-size: 0.83rem; color: var(--muted); background: #f8fafc; border: 1px solid var(--border);
+  padding: 0.65rem 0.9rem; border-radius: 8px; margin: 1rem 0 1.25rem;
 }
-.bnav-item:hover, .bnav-item.active { color: var(--accent-2); }
-footer { text-align: center; color: var(--muted); font-size: 0.84rem; padding: 2rem 1rem; border-top: 1px solid var(--border); margin-top: 2.5rem; }
-a { color: var(--accent-2); }
+.answer-box {
+  background: var(--teal-soft); border-left: 4px solid var(--teal);
+  padding: 1rem 1.15rem; border-radius: 6px; margin: 1.15rem 0; font-size: 0.95rem;
+}
+.avoid-box {
+  background: #fff7ed; border: 1px solid #fed7aa; color: #7c2d12;
+  padding: 0.95rem 1.15rem; border-radius: 8px; margin: 1.25rem 0; font-size: 0.92rem;
+}
+.pick-box {
+  border: 1px solid var(--border); border-radius: 10px; padding: 1.15rem; margin: 0.9rem 0;
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;
+}
+.pick-cta {
+  background: var(--navy); color: #ffffff !important; text-decoration: none;
+  padding: 0.6rem 1.05rem; border-radius: 8px; font-weight: 700; font-size: 0.86rem; white-space: nowrap;
+}
+.pick-cta:hover { background: var(--navy-2); }
+
+/* Footer */
+footer {
+  background: var(--white); border-top: 1px solid var(--border);
+  margin-top: 3rem; padding: 2rem 1.25rem; color: var(--muted); font-size: 0.85rem;
+}
+.footer-grid {
+  max-width: 1080px; margin: 0 auto; display: grid;
+  grid-template-columns: 1.5fr 1fr; gap: 1.5rem;
+}
+@media (max-width: 700px) { .footer-grid { grid-template-columns: 1fr; } .search-box { width: 100%; } }
+.footer-links { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: flex-end; align-content: start; }
+@media (max-width: 700px) { .footer-links { justify-content: flex-start; } }
+.footer-links a { color: var(--muted); text-decoration: none; font-weight: 600; }
+.footer-links a:hover { color: var(--navy); }
 </style>
 </head>
 <body>
-  <canvas id="bg-canvas"></canvas>
-  <div id="progress-bar"></div>
-  <header>
-    <div class="nav-inner">
-      <a class="brand" href="index.html"><span class="pulse-dot"></span>SmartPick Daily</a>
-      <div class="nav-links">
-        <button class="chip-btn" onclick="openBuddy()">&#10024; AI Buddy</button>
-        <button class="chip-btn" onclick="toggleTheme()">&#9788; Theme</button>
+  <header class="topbar">
+  <div class="topbar-inner">
+    <a class="logo" href="index.html"><span class="logo-mark">S</span>SmartPick Daily</a>
+    <nav class="nav">
+      <a href="index.html#calculators">Free Calculators</a>
+      <a href="index.html#guides">Buying Guides</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="hero-kicker">Free Tools &amp; Independent Guides for India</span>
+      <h1>Calculate Your Real Costs First. Buy Smarter Every Time.</h1>
+      <p>Use our instant fuel, EMI, and setup budget calculators right here—then read straightforward buying guides written for everyday Indian use.</p>
+      <div class="trust-strip">
+        <span>100% Free &amp; No Login Required</span>
+        <span>Runs Privately in Your Browser</span>
+        <span>Honest Pros, Cons &amp; What to Skip</span>
       </div>
     </div>
-  </header>
+  </section>
 
   <main class="container">
-    <section class="studio-hero" id="top">
-      <span class="live-pill"><span class="pulse-dot"></span> Live AI Gear Studio &bull; 8 Evergreen Guides</span>
-      <h1>Don't Just Read Reviews.<br>Build Your Exact Setup Live.</h1>
-      <p>Slide your budget, battle gear head-to-head, or ask SmartPick Buddy for instant, honest Amazon.in recommendations.</p>
-      <div class="hero-cta-row">
-        <a href="#builder" class="primary-btn">&#128295; Launch Setup Builder</a>
-        <a href="#battle" class="ghost-btn">&#9876;&#65039; Play Gear Battle</a>
-        <button class="ghost-btn" onclick="openBuddy()">&#129302; Ask AI Buddy</button>
+    <section id="calculators">
+      <div class="section-title">
+        <h2>Free Everyday Calculators</h2>
+        <p>Instant estimates — change any number to calculate live</p>
+      </div>
+      <div class="tool-card">
+        <div class="tool-tabs">
+          <button class="tool-tab active" onclick="openTab('fuel', this)">1. Bike / Car Fuel Cost</button>
+          <button class="tool-tab" onclick="openTab('emi', this)">2. Gadget EMI Checker</button>
+          <button class="tool-tab" onclick="openTab('desk', this)">3. Desk Budget Planner</button>
+        </div>
+
+        <div class="tool-body" id="tab-fuel">
+          <div class="calc-grid">
+            <div>
+              <div class="field"><label for="f-km">Daily Round-Trip Distance (km)</label><input id="f-km" type="number" value="25" min="1" oninput="calcFuel()"></div>
+              <div class="field"><label for="f-mil">Vehicle Mileage (km per litre)</label><input id="f-mil" type="number" value="45" min="5" oninput="calcFuel()"></div>
+              <div class="field"><label for="f-price">Petrol / Diesel Price (&#8377; per litre)</label><input id="f-price" type="number" value="106" min="50" oninput="calcFuel()"></div>
+              <div class="field"><label for="f-days">Commute Days per Month</label><input id="f-days" type="number" value="24" min="1" max="31" oninput="calcFuel()"></div>
+            </div>
+            <div class="result-box">
+              <div style="font-size:0.82rem; font-weight:700; color:var(--muted); text-transform:uppercase;">Estimated Monthly Fuel Cost</div>
+              <div class="result-big" id="fuel-month">&#8377;0</div>
+              <div class="result-row"><span>Cost per Day</span><strong id="fuel-day">&#8377;0</strong></div>
+              <div class="result-row"><span>Cost per Year</span><strong id="fuel-year">&#8377;0</strong></div>
+              <div class="result-row"><span>Fuel Used / Month</span><strong id="fuel-litres">0 L</strong></div>
+              <div class="result-tip"><strong>Tip:</strong> Keeping tire pressure right improves real-world mileage by 3–5%. <a href="https://www.amazon.in/s?k=portable+digital+tire+inflator+bike&tag=Adesh00308-21" target="_blank" rel="nofollow sponsored noopener">Compare portable tire inflators on Amazon.in &rarr;</a></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tool-body" id="tab-emi" style="display:none;">
+          <div class="calc-grid">
+            <div>
+              <div class="field"><label for="e-price">Product Price (&#8377;)</label><input id="e-price" type="number" value="35000" min="1000" step="500" oninput="calcEmi()"></div>
+              <div class="field"><label for="e-down">Down Payment (&#8377;)</label><input id="e-down" type="number" value="5000" min="0" step="500" oninput="calcEmi()"></div>
+              <div class="field"><label for="e-rate">Annual Interest Rate (%)</label><input id="e-rate" type="number" value="15" min="0" max="40" step="0.5" oninput="calcEmi()"></div>
+              <div class="field"><label for="e-months">Tenure (Months)</label><input id="e-months" type="number" value="12" min="3" max="60" oninput="calcEmi()"></div>
+            </div>
+            <div class="result-box">
+              <div style="font-size:0.82rem; font-weight:700; color:var(--muted); text-transform:uppercase;">Monthly EMI</div>
+              <div class="result-big" id="emi-monthly">&#8377;0</div>
+              <div class="result-row"><span>Loan Amount</span><strong id="emi-loan">&#8377;0</strong></div>
+              <div class="result-row"><span>Extra Interest Paid</span><strong id="emi-interest">&#8377;0</strong></div>
+              <div class="result-row"><span>Total Cost of Product</span><strong id="emi-total">&#8377;0</strong></div>
+              <div class="result-tip" id="emi-verdict">Check whether the extra interest is worth paying over saving up.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tool-body" id="tab-desk" style="display:none;">
+          <div class="calc-grid">
+            <div id="desk-checklist"></div>
+            <div class="result-box">
+              <div style="font-size:0.82rem; font-weight:700; color:var(--muted); text-transform:uppercase;">Estimated Setup Total</div>
+              <div class="result-big" id="desk-total">&#8377;0</div>
+              <div class="result-row"><span>Selected Items</span><strong id="desk-count">0</strong></div>
+              <div class="result-tip">Tick only what you actually need right now. Every link opens live Amazon.in search results so you can compare current prices and ratings yourself.</div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="studio-section" id="builder">
-      <div class="section-head">
-        <div>
-          <h2>&#128295; Live Budget Setup Builder</h2>
-          <p class="section-sub">Pick your lifestyle and slide your budget — watch your ideal gear kit assemble in real time.</p>
-        </div>
+    <section id="guides">
+      <div class="section-title">
+        <h2>Practical Buying Guides</h2>
+        <p>9 guides published &bull; Updated automatically</p>
       </div>
-      <div class="glass-panel">
-        <div class="mode-tabs" id="mode-tabs"></div>
-        <div class="slider-row">
-          <div><strong>Your Target Budget</strong><div style="font-size:0.8rem; color:var(--muted);">Drag to unlock higher-tier essentials</div></div>
-          <div class="budget-val" id="budget-display">&#8377;3,500</div>
-        </div>
-        <input type="range" id="budget-slider" min="1000" max="10000" step="500" value="3500" oninput="renderBuilder()">
-        <div class="meter-track"><div class="meter-fill" id="budget-meter"></div></div>
-        <div style="display:flex; justify-content:space-between; font-size:0.84rem; color:var(--muted); margin-bottom:1rem;">
-          <span id="builder-summary"></span>
-          <span id="builder-total" style="font-weight:800; color:var(--accent-2);"></span>
-        </div>
-        <div class="gear-grid" id="builder-grid"></div>
+      <div class="filter-bar">
+        <div class="filter-pills"><button class="fpill active" onclick="filterCat('ALL', this)">All Guides</button><button class="fpill" onclick="filterCat("Bike & Commute", this)">Bike &amp; Commute</button><button class="fpill" onclick="filterCat("Everyday Tech", this)">Everyday Tech</button><button class="fpill" onclick="filterCat("Workspace Gear", this)">Workspace Gear</button></div>
+        <input id="site-search" class="search-box" type="search" placeholder="Search guides..." oninput="applyFilters()">
       </div>
-    </section>
-
-    <section class="studio-section" id="battle">
-      <div class="section-head">
-        <div>
-          <h2>&#9876;&#65039; 3-Round Gear Battle Arena</h2>
-          <p class="section-sub">Tap your pick in 3 quick face-offs to unlock your personalized Gear DNA &amp; top picks.</p>
-        </div>
-        <button class="chip-btn" onclick="resetBattle()">Reset Arena</button>
-      </div>
-      <div class="glass-panel">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <strong id="battle-round-title"></strong>
-          <span class="badge" id="battle-step">Round 1 / 3</span>
-        </div>
-        <div class="battle-grid" id="battle-arena"></div>
-        <div class="dna-result" id="dna-result"></div>
-      </div>
-    </section>
-
-    <section class="studio-section" id="guides">
-      <div class="section-head">
-        <div>
-          <h2>&#128218; Auto-Updated Evergreen Guides</h2>
-          <p class="section-sub">Fresh, practical buying guides published automatically with interactive match pickers.</p>
-        </div>
-        <input id="site-search" class="search-input" type="search" placeholder="Search guides (e.g. laptop, bike, desk)..." oninput="applyFilters()">
-      </div>
-      <div class="pills"><button class="pill active" onclick="filterCat('ALL', this)">All Guides</button><button class="pill" onclick="filterCat("Bike & Commute", this)">Bike &amp; Commute</button><button class="pill" onclick="filterCat("Everyday Tech", this)">Everyday Tech</button><button class="pill" onclick="filterCat("Workspace Gear", this)">Workspace Gear</button></div>
-      <div class="grid" id="posts-grid">
-        <article class="card post-card tilt-card" data-cat="Bike &amp; Commute" data-search="essential helmet care &amp; riding gloves guide for city riders bike &amp; commute discover practical tips for maintaining your bike helmet and choosing the right riding gloves for daily city commutes. stay safe, comfortable, and stylish on every ride.">
+      <div class="guides-grid" id="posts-grid">
+        <article class="guide-card" data-cat="Workspace Gear" data-search="smart led desk lamps to reduce eye strain for night study workspace gear find the right smart led desk lamp for night study in india – covering eye‑strain reduction, power‑cut resilience, dust tolerance and value for money.">
           <div>
-            <span class="badge">Bike &amp; Commute</span>
-            <h3 style="margin:0.55rem 0 0.25rem; font-size:1.12rem; line-height:1.3;"><a href="posts/essential-helmet-care-riding-gloves-guide-for-city-riders.html" style="text-decoration:none; color:var(--text);">Essential Helmet Care &amp; Riding Gloves Guide for City Riders</a></h3>
-            <div class="meta">2026-12-03</div>
-            <p style="margin:0 0 0.85rem; color:var(--muted); font-size:0.9rem;">Discover practical tips for maintaining your bike helmet and choosing the right riding gloves for daily city commutes. Stay safe, comfortable, and stylish on every ride.</p>
+            <span class="cat-tag">Workspace Gear</span>
+            <h3><a href="posts/smart-led-desk-lamps-to-reduce-eye-strain-for-night-study.html">Smart LED Desk Lamps to Reduce Eye Strain for Night Study</a></h3>
+            <p>Find the right smart LED desk lamp for night study in India – covering eye‑strain reduction, power‑cut resilience, dust tolerance and value for money.</p>
           </div>
-          <a href="posts/essential-helmet-care-riding-gloves-guide-for-city-riders.html" class="btn">Open Interactive Guide &rarr;</a>
+          <div class="card-foot">
+            <span>2026-12-04</span>
+            <a class="read-cta" href="posts/smart-led-desk-lamps-to-reduce-eye-strain-for-night-study.html">Read guide &rarr;</a>
+          </div>
         </article>
-        <article class="card post-card tilt-card" data-cat="Everyday Tech" data-search="best budget mechanical keyboards for coding and daily typing everyday tech discover top budget mechanical keyboards that boost coding efficiency and daily typing comfort. compare features, pros, cons, and find the perfect affordable pick.">
+        <article class="guide-card" data-cat="Bike &amp; Commute" data-search="essential helmet care &amp; riding gloves guide for city riders bike &amp; commute discover practical tips for maintaining your bike helmet and choosing the right riding gloves for daily city commutes. stay safe, comfortable, and stylish on every ride.">
           <div>
-            <span class="badge">Everyday Tech</span>
-            <h3 style="margin:0.55rem 0 0.25rem; font-size:1.12rem; line-height:1.3;"><a href="posts/best-budget-mechanical-keyboards-for-coding-and-daily-typing.html" style="text-decoration:none; color:var(--text);">Best Budget Mechanical Keyboards for Coding and Daily Typing</a></h3>
-            <div class="meta">2026-12-01</div>
-            <p style="margin:0 0 0.85rem; color:var(--muted); font-size:0.9rem;">Discover top budget mechanical keyboards that boost coding efficiency and daily typing comfort. Compare features, pros, cons, and find the perfect affordable pick.</p>
+            <span class="cat-tag">Bike &amp; Commute</span>
+            <h3><a href="posts/essential-helmet-care-riding-gloves-guide-for-city-riders.html">Essential Helmet Care &amp; Riding Gloves Guide for City Riders</a></h3>
+            <p>Discover practical tips for maintaining your bike helmet and choosing the right riding gloves for daily city commutes. Stay safe, comfortable, and stylish on every ride.</p>
           </div>
-          <a href="posts/best-budget-mechanical-keyboards-for-coding-and-daily-typing.html" class="btn">Open Interactive Guide &rarr;</a>
+          <div class="card-foot">
+            <span>2026-12-03</span>
+            <a class="read-cta" href="posts/essential-helmet-care-riding-gloves-guide-for-city-riders.html">Read guide &rarr;</a>
+          </div>
         </article>
-        <article class="card post-card tilt-card" data-cat="Workspace Gear" data-search="organize desk cables cleanly on a tight budget workspace gear discover budget-friendly ways to tidy desk cables, with easy tips, low-cost tools, and a quick picker to choose the solution for a clean workspace.">
+        <article class="guide-card" data-cat="Everyday Tech" data-search="best budget mechanical keyboards for coding and daily typing everyday tech discover top budget mechanical keyboards that boost coding efficiency and daily typing comfort. compare features, pros, cons, and find the perfect affordable pick.">
           <div>
-            <span class="badge">Workspace Gear</span>
-            <h3 style="margin:0.55rem 0 0.25rem; font-size:1.12rem; line-height:1.3;"><a href="posts/organize-desk-cables-cleanly-on-a-tight-budget.html" style="text-decoration:none; color:var(--text);">Organize Desk Cables Cleanly on a Tight Budget</a></h3>
-            <div class="meta">2026-12-01</div>
-            <p style="margin:0 0 0.85rem; color:var(--muted); font-size:0.9rem;">Discover budget-friendly ways to tidy desk cables, with easy tips, low-cost tools, and a quick picker to choose the solution for a clean workspace.</p>
+            <span class="cat-tag">Everyday Tech</span>
+            <h3><a href="posts/best-budget-mechanical-keyboards-for-coding-and-daily-typing.html">Best Budget Mechanical Keyboards for Coding and Daily Typing</a></h3>
+            <p>Discover top budget mechanical keyboards that boost coding efficiency and daily typing comfort. Compare features, pros, cons, and find the perfect affordable pick.</p>
           </div>
-          <a href="posts/organize-desk-cables-cleanly-on-a-tight-budget.html" class="btn">Open Interactive Guide &rarr;</a>
+          <div class="card-foot">
+            <span>2026-12-01</span>
+            <a class="read-cta" href="posts/best-budget-mechanical-keyboards-for-coding-and-daily-typing.html">Read guide &rarr;</a>
+          </div>
         </article>
-        <article class="card post-card tilt-card" data-cat="Everyday Tech" data-search="top 5 compact power banks for travel and emergency backup in india everyday tech discover the best compact power banks for indian travelers and emergency kits, with practical buying tips, key features, and reliable options that fit any budget.">
+        <article class="guide-card" data-cat="Workspace Gear" data-search="organize desk cables cleanly on a tight budget workspace gear discover budget-friendly ways to tidy desk cables, with easy tips, low-cost tools, and a quick picker to choose the solution for a clean workspace.">
           <div>
-            <span class="badge">Everyday Tech</span>
-            <h3 style="margin:0.55rem 0 0.25rem; font-size:1.12rem; line-height:1.3;"><a href="posts/top-5-compact-power-banks-for-travel-and-emergency-backup-in-india.html" style="text-decoration:none; color:var(--text);">Top 5 Compact Power Banks for Travel and Emergency Backup in India</a></h3>
-            <div class="meta">2026-12-01</div>
-            <p style="margin:0 0 0.85rem; color:var(--muted); font-size:0.9rem;">Discover the best compact power banks for Indian travelers and emergency kits, with practical buying tips, key features, and reliable options that fit any budget.</p>
+            <span class="cat-tag">Workspace Gear</span>
+            <h3><a href="posts/organize-desk-cables-cleanly-on-a-tight-budget.html">Organize Desk Cables Cleanly on a Tight Budget</a></h3>
+            <p>Discover budget-friendly ways to tidy desk cables, with easy tips, low-cost tools, and a quick picker to choose the solution for a clean workspace.</p>
           </div>
-          <a href="posts/top-5-compact-power-banks-for-travel-and-emergency-backup-in-india.html" class="btn">Open Interactive Guide &rarr;</a>
+          <div class="card-foot">
+            <span>2026-12-01</span>
+            <a class="read-cta" href="posts/organize-desk-cables-cleanly-on-a-tight-budget.html">Read guide &rarr;</a>
+          </div>
         </article>
-        <article class="card post-card tilt-card" data-cat="Bike &amp; Commute" data-search="top anti-theft &amp; waterproof laptop backpacks for daily office commutes bike &amp; commute discover the best anti‑theft, waterproof laptop backpacks for daily office travel. learn key features, buying tips, and top picks for bike‑commuters.">
+        <article class="guide-card" data-cat="Everyday Tech" data-search="top 5 compact power banks for travel and emergency backup in india everyday tech discover the best compact power banks for indian travelers and emergency kits, with practical buying tips, key features, and reliable options that fit any budget.">
           <div>
-            <span class="badge">Bike &amp; Commute</span>
-            <h3 style="margin:0.55rem 0 0.25rem; font-size:1.12rem; line-height:1.3;"><a href="posts/top-anti-theft-waterproof-laptop-backpacks-for-daily-office-commutes.html" style="text-decoration:none; color:var(--text);">Top Anti-Theft &amp; Waterproof Laptop Backpacks for Daily Office Commutes</a></h3>
-            <div class="meta">2026-11-29</div>
-            <p style="margin:0 0 0.85rem; color:var(--muted); font-size:0.9rem;">Discover the best anti‑theft, waterproof laptop backpacks for daily office travel. Learn key features, buying tips, and top picks for bike‑commuters.</p>
+            <span class="cat-tag">Everyday Tech</span>
+            <h3><a href="posts/top-5-compact-power-banks-for-travel-and-emergency-backup-in-india.html">Top 5 Compact Power Banks for Travel and Emergency Backup in India</a></h3>
+            <p>Discover the best compact power banks for Indian travelers and emergency kits, with practical buying tips, key features, and reliable options that fit any budget.</p>
           </div>
-          <a href="posts/top-anti-theft-waterproof-laptop-backpacks-for-daily-office-commutes.html" class="btn">Open Interactive Guide &rarr;</a>
+          <div class="card-foot">
+            <span>2026-12-01</span>
+            <a class="read-cta" href="posts/top-5-compact-power-banks-for-travel-and-emergency-backup-in-india.html">Read guide &rarr;</a>
+          </div>
         </article>
-        <article class="card post-card tilt-card" data-cat="Bike &amp; Commute" data-search="essential two-wheeler maintenance kit every daily commuter should keep bike &amp; commute discover the must‑have tools and consumables for daily bike commuters. a practical, evergreen guide to keep your two‑wheelers running smoothly and safely.">
+        <article class="guide-card" data-cat="Bike &amp; Commute" data-search="top anti-theft &amp; waterproof laptop backpacks for daily office commutes bike &amp; commute discover the best anti‑theft, waterproof laptop backpacks for daily office travel. learn key features, buying tips, and top picks for bike‑commuters.">
           <div>
-            <span class="badge">Bike &amp; Commute</span>
-            <h3 style="margin:0.55rem 0 0.25rem; font-size:1.12rem; line-height:1.3;"><a href="posts/essential-two-wheeler-maintenance-kit-every-daily-commuter-should-keep.html" style="text-decoration:none; color:var(--text);">Essential Two-Wheeler Maintenance Kit Every Daily Commuter Should Keep</a></h3>
-            <div class="meta">2026-11-27</div>
-            <p style="margin:0 0 0.85rem; color:var(--muted); font-size:0.9rem;">Discover the must‑have tools and consumables for daily bike commuters. A practical, evergreen guide to keep your two‑wheelers running smoothly and safely.</p>
+            <span class="cat-tag">Bike &amp; Commute</span>
+            <h3><a href="posts/top-anti-theft-waterproof-laptop-backpacks-for-daily-office-commutes.html">Top Anti-Theft &amp; Waterproof Laptop Backpacks for Daily Office Commutes</a></h3>
+            <p>Discover the best anti‑theft, waterproof laptop backpacks for daily office travel. Learn key features, buying tips, and top picks for bike‑commuters.</p>
           </div>
-          <a href="posts/essential-two-wheeler-maintenance-kit-every-daily-commuter-should-keep.html" class="btn">Open Interactive Guide &rarr;</a>
+          <div class="card-foot">
+            <span>2026-11-29</span>
+            <a class="read-cta" href="posts/top-anti-theft-waterproof-laptop-backpacks-for-daily-office-commutes.html">Read guide &rarr;</a>
+          </div>
         </article>
-        <article class="card post-card tilt-card" data-cat="Workspace Gear" data-search="how to choose a durable laptop stand for better posture at home workspace gear learn how to pick a sturdy laptop stand that improves posture at home. get practical criteria, material tips, and top stand types for lasting comfort.">
+        <article class="guide-card" data-cat="Bike &amp; Commute" data-search="essential two-wheeler maintenance kit every daily commuter should keep bike &amp; commute discover the must‑have tools and consumables for daily bike commuters. a practical, evergreen guide to keep your two‑wheelers running smoothly and safely.">
           <div>
-            <span class="badge">Workspace Gear</span>
-            <h3 style="margin:0.55rem 0 0.25rem; font-size:1.12rem; line-height:1.3;"><a href="posts/how-to-choose-a-durable-laptop-stand-for-better-posture-at-home.html" style="text-decoration:none; color:var(--text);">How to Choose a Durable Laptop Stand for Better Posture at Home</a></h3>
-            <div class="meta">2026-11-25</div>
-            <p style="margin:0 0 0.85rem; color:var(--muted); font-size:0.9rem;">Learn how to pick a sturdy laptop stand that improves posture at home. Get practical criteria, material tips, and top stand types for lasting comfort.</p>
+            <span class="cat-tag">Bike &amp; Commute</span>
+            <h3><a href="posts/essential-two-wheeler-maintenance-kit-every-daily-commuter-should-keep.html">Essential Two-Wheeler Maintenance Kit Every Daily Commuter Should Keep</a></h3>
+            <p>Discover the must‑have tools and consumables for daily bike commuters. A practical, evergreen guide to keep your two‑wheelers running smoothly and safely.</p>
           </div>
-          <a href="posts/how-to-choose-a-durable-laptop-stand-for-better-posture-at-home.html" class="btn">Open Interactive Guide &rarr;</a>
+          <div class="card-foot">
+            <span>2026-11-27</span>
+            <a class="read-cta" href="posts/essential-two-wheeler-maintenance-kit-every-daily-commuter-should-keep.html">Read guide &rarr;</a>
+          </div>
         </article>
-        <article class="card post-card tilt-card" data-cat="Workspace Gear" data-search="best budget ergonomic desk accessories under ₹2,000 for long work hours workspace gear affordable ergonomic desk accessories under ₹2,000 boost comfort and productivity during long work hours. find key features and top picks today.">
+        <article class="guide-card" data-cat="Workspace Gear" data-search="how to choose a durable laptop stand for better posture at home workspace gear learn how to pick a sturdy laptop stand that improves posture at home. get practical criteria, material tips, and top stand types for lasting comfort.">
           <div>
-            <span class="badge">Workspace Gear</span>
-            <h3 style="margin:0.55rem 0 0.25rem; font-size:1.12rem; line-height:1.3;"><a href="posts/best-budget-ergonomic-desk-accessories-under-2-000-for-long-work-hours.html" style="text-decoration:none; color:var(--text);">Best Budget Ergonomic Desk Accessories Under ₹2,000 for Long Work Hours</a></h3>
-            <div class="meta">2026-11-23</div>
-            <p style="margin:0 0 0.85rem; color:var(--muted); font-size:0.9rem;">Affordable ergonomic desk accessories under ₹2,000 boost comfort and productivity during long work hours. Find key features and top picks today.</p>
+            <span class="cat-tag">Workspace Gear</span>
+            <h3><a href="posts/how-to-choose-a-durable-laptop-stand-for-better-posture-at-home.html">How to Choose a Durable Laptop Stand for Better Posture at Home</a></h3>
+            <p>Learn how to pick a sturdy laptop stand that improves posture at home. Get practical criteria, material tips, and top stand types for lasting comfort.</p>
           </div>
-          <a href="posts/best-budget-ergonomic-desk-accessories-under-2-000-for-long-work-hours.html" class="btn">Open Interactive Guide &rarr;</a>
+          <div class="card-foot">
+            <span>2026-11-25</span>
+            <a class="read-cta" href="posts/how-to-choose-a-durable-laptop-stand-for-better-posture-at-home.html">Read guide &rarr;</a>
+          </div>
+        </article>
+        <article class="guide-card" data-cat="Workspace Gear" data-search="best budget ergonomic desk accessories under ₹2,000 for long work hours workspace gear affordable ergonomic desk accessories under ₹2,000 boost comfort and productivity during long work hours. find key features and top picks today.">
+          <div>
+            <span class="cat-tag">Workspace Gear</span>
+            <h3><a href="posts/best-budget-ergonomic-desk-accessories-under-2-000-for-long-work-hours.html">Best Budget Ergonomic Desk Accessories Under ₹2,000 for Long Work Hours</a></h3>
+            <p>Affordable ergonomic desk accessories under ₹2,000 boost comfort and productivity during long work hours. Find key features and top picks today.</p>
+          </div>
+          <div class="card-foot">
+            <span>2026-11-23</span>
+            <a class="read-cta" href="posts/best-budget-ergonomic-desk-accessories-under-2-000-for-long-work-hours.html">Read guide &rarr;</a>
+          </div>
         </article></div>
-      <p id="empty-msg" style="display:none; text-align:center; color:var(--muted); padding:2rem;">No matching guides yet — ask AI Buddy below!</p>
+      <p id="empty-msg" style="display:none; color:var(--muted); padding:1rem 0;">No guides matched your search.</p>
     </section>
   </main>
 
-  <div class="assistant-drawer" id="assistant-drawer">
-    <div class="drawer-head">
-      <span>&#10024; SmartPick AI Buddy</span>
-      <button onclick="toggleDrawer()" style="background:none; border:none; color:#fff; font-size:1.25rem; cursor:pointer;">&times;</button>
+  <footer>
+  <div class="footer-grid">
+    <div>
+      <strong style="color:var(--navy); font-size:0.95rem;">SmartPick Daily</strong>
+      <p style="margin:0.35rem 0 0;">Free everyday utility calculators and plain-spoken buying guides built for Indian shoppers. As an Amazon Associate, we earn from qualifying purchases at no extra cost to you.</p>
     </div>
-    <div class="drawer-body" id="drawer-body">
-      <div class="msg-ai"><strong>Hey!</strong> Tell me what you need + your budget (e.g. <em>"best laptop stand under 1500"</em> or <em>"bike rain gear"</em>) and I'll match you with the best guides &amp; Amazon picks.</div>
+    <div>
+      <div class="footer-links">
+        <a href="about.html">About Us</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="disclaimer.html">Affiliate Disclosure</a>
+        <a href="contact.html">Contact</a>
+        <a href="sitemap.xml">Sitemap</a>
+      </div>
+      <div style="text-align:right; margin-top:0.65rem; font-size:0.8rem;">&copy; 2026 SmartPick Daily</div>
     </div>
-    <div class="quick-chips">
-      <button class="quick-chip" onclick="sendQuick('Desk setup under 2000')">Desk under &#8377;2,000</button>
-      <button class="quick-chip" onclick="sendQuick('Best bike commute gear')">Bike commute</button>
-      <button class="quick-chip" onclick="sendQuick('Budget wireless mouse')">Budget mouse</button>
-    </div>
-    <form class="drawer-input" onsubmit="askBuddy(event)">
-      <input id="finder-q" type="text" placeholder="Ask for gear or budget..." required>
-      <button type="submit">Send</button>
-    </form>
   </div>
-
-  <nav class="bottom-nav">
-    <a class="bnav-item active" href="#top">&#9889;<span>Studio</span></a>
-    <a class="bnav-item" href="#builder">&#128295;<span>Builder</span></a>
-    <a class="bnav-item" href="#battle">&#9876;&#65039;<span>Battle</span></a>
-    <a class="bnav-item" href="#guides">&#128218;<span>Guides</span></a>
-    <button class="bnav-item" onclick="toggleDrawer()">&#129302;<span>AI Buddy</span></button>
-  </nav>
-
-  <footer>&copy; 2026 SmartPick Daily Studio &bull; <a href="sitemap.xml">Sitemap</a> &bull; <a href="rss.xml">RSS</a> &bull; As an Amazon Associate we earn from qualifying purchases.</footer>
+</footer>
 
   <script>
-const savedTheme = localStorage.getItem('sp_theme') || 'dark';
-document.documentElement.setAttribute('data-theme', savedTheme);
-function toggleTheme() {
-  const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-  document.documentElement.setAttribute('data-theme', cur);
-  localStorage.setItem('sp_theme', cur);
-}
-window.addEventListener('scroll', () => {
-  const bar = document.getElementById('progress-bar');
-  if (!bar) return;
-  const h = document.documentElement;
-  const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight || 1)) * 100;
-  bar.style.width = Math.min(100, Math.max(0, pct)) + '%';
-});
-// Animated particle mesh background
-(function initParticles() {
-  const canvas = document.getElementById('bg-canvas');
-  if (!canvas) return;
-  const ctx = canvas.getContext('2d');
-  let w, h, pts;
-  function resize() {
-    w = canvas.width = window.innerWidth;
-    h = canvas.height = window.innerHeight;
-    pts = Array.from({length: 28}, () => ({
-      x: Math.random() * w, y: Math.random() * h,
-      vx: (Math.random() - 0.5) * 0.45, vy: (Math.random() - 0.5) * 0.45,
-      r: 1.5 + Math.random() * 2.2
-    }));
-  }
-  resize();
-  window.addEventListener('resize', resize);
-  function loop() {
-    ctx.clearRect(0, 0, w, h);
-    for (let i = 0; i < pts.length; i++) {
-      const p = pts[i];
-      p.x += p.vx; p.y += p.vy;
-      if (p.x < 0 || p.x > w) p.vx *= -1;
-      if (p.y < 0 || p.y > h) p.vy *= -1;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(56, 189, 248, 0.45)';
-      ctx.fill();
-      for (let j = i + 1; j < pts.length; j++) {
-        const q = pts[j];
-        const d = Math.hypot(p.x - q.x, p.y - q.y);
-        if (d < 130) {
-          ctx.beginPath();
-          ctx.moveTo(p.x, p.y);
-          ctx.lineTo(q.x, q.y);
-          ctx.strokeStyle = 'rgba(20, 184, 166, ' + (0.14 * (1 - d / 130)) + ')';
-          ctx.stroke();
-        }
-      }
-    }
-    requestAnimationFrame(loop);
-  }
-  requestAnimationFrame(loop);
-})();
-
-  const INDEX_DATA = [{"title": "Essential Helmet Care & Riding Gloves Guide for City Riders", "desc": "Discover practical tips for maintaining your bike helmet and choosing the right riding gloves for daily city commutes. Stay safe, comfortable, and stylish on every ride.", "cat": "Bike & Commute", "date": "2026-12-03", "url": "posts/essential-helmet-care-riding-gloves-guide-for-city-riders.html"}, {"title": "Best Budget Mechanical Keyboards for Coding and Daily Typing", "desc": "Discover top budget mechanical keyboards that boost coding efficiency and daily typing comfort. Compare features, pros, cons, and find the perfect affordable pick.", "cat": "Everyday Tech", "date": "2026-12-01", "url": "posts/best-budget-mechanical-keyboards-for-coding-and-daily-typing.html"}, {"title": "Organize Desk Cables Cleanly on a Tight Budget", "desc": "Discover budget-friendly ways to tidy desk cables, with easy tips, low-cost tools, and a quick picker to choose the solution for a clean workspace.", "cat": "Workspace Gear", "date": "2026-12-01", "url": "posts/organize-desk-cables-cleanly-on-a-tight-budget.html"}, {"title": "Top 5 Compact Power Banks for Travel and Emergency Backup in India", "desc": "Discover the best compact power banks for Indian travelers and emergency kits, with practical buying tips, key features, and reliable options that fit any budget.", "cat": "Everyday Tech", "date": "2026-12-01", "url": "posts/top-5-compact-power-banks-for-travel-and-emergency-backup-in-india.html"}, {"title": "Top Anti-Theft & Waterproof Laptop Backpacks for Daily Office Commutes", "desc": "Discover the best anti\u2011theft, waterproof laptop backpacks for daily office travel. Learn key features, buying tips, and top picks for bike\u2011commuters.", "cat": "Bike & Commute", "date": "2026-11-29", "url": "posts/top-anti-theft-waterproof-laptop-backpacks-for-daily-office-commutes.html"}, {"title": "Essential Two-Wheeler Maintenance Kit Every Daily Commuter Should Keep", "desc": "Discover the must\u2011have tools and consumables for daily bike commuters. A practical, evergreen guide to keep your two\u2011wheelers running smoothly and safely.", "cat": "Bike & Commute", "date": "2026-11-27", "url": "posts/essential-two-wheeler-maintenance-kit-every-daily-commuter-should-keep.html"}, {"title": "How to Choose a Durable Laptop Stand for Better Posture at Home", "desc": "Learn how to pick a sturdy laptop stand that improves posture at home. Get practical criteria, material tips, and top stand types for lasting comfort.", "cat": "Workspace Gear", "date": "2026-11-25", "url": "posts/how-to-choose-a-durable-laptop-stand-for-better-posture-at-home.html"}, {"title": "Best Budget Ergonomic Desk Accessories Under \u20b92,000 for Long Work Hours", "desc": "Affordable ergonomic desk accessories under \u20b92,000 boost comfort and productivity during long work hours. Find key features and top picks today.", "cat": "Workspace Gear", "date": "2026-11-23", "url": "posts/best-budget-ergonomic-desk-accessories-under-2-000-for-long-work-hours.html"}];
-  const BUILDER_DATA = {"coding": {"label": "Coding & Work Desk", "items": [{"name": "Aluminum Laptop Stand", "est": 800, "why": "Fixes neck posture & improves laptop cooling", "kw": "foldable aluminum laptop stand"}, {"name": "Ergonomic Wireless Mouse", "est": 900, "why": "Smooth scrolling & zero wrist fatigue", "kw": "ergonomic wireless mouse under 1000"}, {"name": "Desk Cable Management Tray", "est": 700, "why": "Hides messy charger bricks cleanly", "kw": "under desk cable organizer tray"}, {"name": "Eye-Care LED Desk Lamp", "est": 1200, "why": "Adjustable warm light for late-night focus", "kw": "led desk lamp eye care study"}, {"name": "Compact Mechanical Keyboard", "est": 2400, "why": "Crisp tactile typing for long coding hours", "kw": "budget mechanical keyboard india"}, {"name": "USB-C Multiport Hub", "est": 1800, "why": "Connects monitor, drives & power in 1 cable", "kw": "usb c hub hdmi adapter"}, {"name": "Lumbar Support Cushion", "est": 1400, "why": "Upgrades any normal chair into ergonomic seating", "kw": "memory foam lumbar support cushion"}]}, "commute": {"label": "Bike & Daily Commute", "items": [{"name": "Waterproof Phone Mount", "est": 650, "why": "Safe maps navigation in sun or rain", "kw": "waterproof bike mobile holder"}, {"name": "Microfiber Helmet Care Kit", "est": 550, "why": "Keeps visor scratch-free & fresh daily", "kw": "helmet visor cleaner microfiber kit"}, {"name": "Anti-Theft Laptop Backpack", "est": 1600, "why": "Rain cover + padded laptop protection", "kw": "waterproof anti theft laptop backpack"}, {"name": "Breathable Riding Gloves", "est": 950, "why": "Better grip & knuckle safety in city traffic", "kw": "motorcycle riding gloves india"}, {"name": "Portable Tire Inflator", "est": 2200, "why": "Never get stranded with a low tire", "kw": "portable digital tire inflator bike car"}, {"name": "Insulated Steel Flask", "est": 850, "why": "Keeps water cold for 12+ hours on the road", "kw": "insulated stainless steel water bottle 1 litre"}]}, "student": {"label": "Study & Focus Corner", "items": [{"name": "Extended Desk Mat", "est": 500, "why": "Clean writing + mouse surface in one", "kw": "large desk mat waterproof"}, {"name": "Clip-On Study Lamp", "est": 750, "why": "Zero desk clutter with bright focused beam", "kw": "rechargeable clip on study lamp"}, {"name": "Noise-Isolating Earphones", "est": 1100, "why": "Blocks background noise in hostels or cafes", "kw": "wired noise isolating earphones"}, {"name": "Compact Phone Tripod", "est": 600, "why": "Hands-free online classes & video calls", "kw": "compact desk phone tripod stand"}, {"name": "20,000mAh Fast Power Bank", "est": 1700, "why": "All-day backup during power cuts or travel", "kw": "20000mah fast charging power bank india"}, {"name": "Portable SSD Backup Drive", "est": 4500, "why": "Fast, shockproof backup for projects & notes", "kw": "portable ssd 500gb"}]}};
-  const BATTLE_ROUNDS = [{"title": "Round 1: Desk Setup Style", "a": {"name": "Portable Minimalist", "desc": "Foldable laptop stand + slim wireless gear you can carry anywhere", "kw": "foldable aluminum laptop stand", "trait": "Nomad"}, "b": {"name": "Rock-Solid Battlestation", "desc": "Fixed riser + mechanical keyboard + full desk mat for max comfort", "kw": "mechanical keyboard desk setup", "trait": "Power User"}}, {"title": "Round 2: Power & Backup", "a": {"name": "Pocket-Sized Speed", "desc": "Slim 10,000mAh fast charger that disappears in your pocket", "kw": "10000mah slim fast power bank", "trait": "Light Packer"}, "b": {"name": "Heavy-Duty Endurance", "desc": "20,000mAh multi-port beast for multi-day trips & emergencies", "kw": "20000mah fast power bank", "trait": "Prepared Pro"}}, {"title": "Round 3: Audio & Focus", "a": {"name": "Zero-Lag Wired Focus", "desc": "Never charge, zero latency, crisp mic for calls & study", "kw": "noise isolating wired earphones with mic", "trait": "Practical"}, "b": {"name": "True Wireless Freedom", "desc": "Move freely around your room or commute with zero cables", "kw": "anc wireless earbuds budget india", "trait": "Wireless First"}}];
+  const DESK_ITEMS = [{"name": "Aluminum Laptop Stand", "est": 800, "kw": "foldable aluminum laptop stand"}, {"name": "Silent Wireless Mouse", "est": 900, "kw": "ergonomic wireless mouse under 1000"}, {"name": "Extended Waterproof Desk Mat", "est": 500, "kw": "large desk mat waterproof"}, {"name": "Eye-Care LED Desk Lamp", "est": 1100, "kw": "led desk lamp eye care"}, {"name": "Surge Protector Power Strip", "est": 750, "kw": "surge protector extension board india"}, {"name": "Memory Foam Lumbar Cushion", "est": 1300, "kw": "memory foam lumbar support cushion"}];
   const AMZ_DOMAIN = "amazon.in";
   const AMZ_TAG = "Adesh00308-21";
-  const AI_WORKER_URL = "";
 
-  function amzUrl(kw) {
-    return `https://www.${AMZ_DOMAIN}/s?k=${encodeURIComponent(kw)}&tag=${encodeURIComponent(AMZ_TAG)}`;
+  function inr(n) { return '₹' + Math.round(n).toLocaleString('en-IN'); }
+
+  function openTab(name, btn) {
+    ['fuel', 'emi', 'desk'].forEach(t => document.getElementById('tab-' + t).style.display = t === name ? 'block' : 'none');
+    document.querySelectorAll('.tool-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
   }
 
-  // 1. Live Setup Builder
-  let activeMode = 'coding';
-  function initBuilderTabs() {
-    const wrap = document.getElementById('mode-tabs');
-    wrap.innerHTML = Object.entries(BUILDER_DATA).map(([k, v]) =>
-      `<button class="mode-tab ${k===activeMode?'active':''}" onclick="setMode('${k}')">${v.label}</button>`
-    ).join('');
+  function calcFuel() {
+    const km = Math.max(0, parseFloat(document.getElementById('f-km').value) || 0);
+    const mil = Math.max(1, parseFloat(document.getElementById('f-mil').value) || 45);
+    const price = Math.max(0, parseFloat(document.getElementById('f-price').value) || 0);
+    const days = Math.max(1, parseFloat(document.getElementById('f-days').value) || 24);
+    const dailyL = km / mil;
+    const dailyCost = dailyL * price;
+    const monthCost = dailyCost * days;
+    document.getElementById('fuel-day').textContent = inr(dailyCost);
+    document.getElementById('fuel-month').textContent = inr(monthCost);
+    document.getElementById('fuel-year').textContent = inr(monthCost * 12);
+    document.getElementById('fuel-litres').textContent = (dailyL * days).toFixed(1) + ' L';
   }
-  function setMode(m) {
-    activeMode = m;
-    initBuilderTabs();
-    renderBuilder();
-  }
-  function renderBuilder() {
-    const budget = parseInt(document.getElementById('budget-slider').value, 10);
-    document.getElementById('budget-display').textContent = '₹' + budget.toLocaleString('en-IN');
-    const items = BUILDER_DATA[activeMode].items;
-    let spent = 0;
-    const picked = [];
-    for (const it of items) {
-      if (spent + it.est <= budget) {
-        picked.push(it);
-        spent += it.est;
-      }
-    }
-    const pct = Math.min(100, Math.round((spent / budget) * 100));
-    document.getElementById('budget-meter').style.width = pct + '%';
-    document.getElementById('builder-summary').textContent = `${picked.length} of ${items.length} gear pieces unlocked`;
-    document.getElementById('builder-total').textContent = `Est. Kit Total: ~₹${spent.toLocaleString('en-IN')}`;
-    document.getElementById('builder-grid').innerHTML = picked.map(it => `
-      <div class="gear-item">
-        <div>
-          <div class="gear-price">Est. ~₹${it.est.toLocaleString('en-IN')}</div>
-          <div style="font-weight:800; margin:0.25rem 0;">${it.name}</div>
-          <div style="font-size:0.84rem; color:var(--muted);">${it.why}</div>
-        </div>
-        <a class="btn" href="${amzUrl(it.kw)}" target="_blank" rel="nofollow sponsored noopener">Check on Amazon &rarr;</a>
-      </div>`).join('');
-  }
-  initBuilderTabs();
-  renderBuilder();
 
-  // 2. Gear Battle Arena
-  let bIdx = 0;
-  let bPicks = [];
-  function renderBattle() {
-    const res = document.getElementById('dna-result');
-    const arena = document.getElementById('battle-arena');
-    if (bIdx >= BATTLE_ROUNDS.length) {
-      document.getElementById('battle-round-title').textContent = 'Your Gear DNA Unlocked!';
-      document.getElementById('battle-step').textContent = 'Complete';
-      arena.innerHTML = '';
-      res.style.display = 'block';
-      const traits = bPicks.map(p => p.trait).join(' + ');
-      res.innerHTML = `<div style="font-weight:900; font-size:1.05rem; margin-bottom:0.4rem;">&#127942; Profile: ${traits}</div>
-        <div style="font-size:0.88rem; color:var(--muted); margin-bottom:0.8rem;">Your top 3 matched Amazon.in categories based on your picks:</div>
-        <div class="gear-grid">${bPicks.map(p => `<div class="gear-item"><div><strong>${p.name}</strong><div style="font-size:0.82rem; color:var(--muted);">${p.desc}</div></div><a class="btn" href="${amzUrl(p.kw)}" target="_blank" rel="nofollow sponsored noopener">Explore &rarr;</a></div>`).join('')}</div>`;
-      return;
-    }
-    res.style.display = 'none';
-    const r = BATTLE_ROUNDS[bIdx];
-    document.getElementById('battle-round-title').textContent = r.title;
-    document.getElementById('battle-step').textContent = `Round ${bIdx + 1} / ${BATTLE_ROUNDS.length}`;
-    arena.innerHTML = ['a', 'b'].map(side => `
-      <button type="button" class="battle-card" onclick="voteBattle('${side}')">
-        <span class="battle-tag">Option ${side.toUpperCase()}</span>
-        <h3 style="margin:0.35rem 0;">${r[side].name}</h3>
-        <p style="margin:0; font-size:0.88rem; color:var(--muted);">${r[side].desc}</p>
-      </button>`).join('');
+  function calcEmi() {
+    const price = Math.max(0, parseFloat(document.getElementById('e-price').value) || 0);
+    const down = Math.min(price, Math.max(0, parseFloat(document.getElementById('e-down').value) || 0));
+    const rate = Math.max(0, parseFloat(document.getElementById('e-rate').value) || 0);
+    const n = Math.max(1, parseInt(document.getElementById('e-months').value, 10) || 12);
+    const P = price - down;
+    const r = rate / 12 / 100;
+    const emi = r === 0 ? P / n : (P * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+    const totalPaid = emi * n + down;
+    const interest = Math.max(0, totalPaid - price);
+    document.getElementById('emi-monthly').textContent = inr(emi);
+    document.getElementById('emi-loan').textContent = inr(P);
+    document.getElementById('emi-interest').textContent = inr(interest);
+    document.getElementById('emi-total').textContent = inr(totalPaid);
+    const pct = price > 0 ? ((interest / price) * 100).toFixed(1) : 0;
+    document.getElementById('emi-verdict').innerHTML = interest === 0
+      ? '<strong>No-Cost EMI:</strong> You pay ₹0 extra interest—just verify if there is a processing fee.'
+      : `<strong>Reality Check:</strong> You pay <strong>${pct}% extra (${inr(interest)})</strong> in interest over the sticker price.`;
   }
-  function voteBattle(side) {
-    bPicks.push(BATTLE_ROUNDS[bIdx][side]);
-    bIdx++;
-    renderBattle();
-  }
-  function resetBattle() {
-    bIdx = 0; bPicks = [];
-    renderBattle();
-  }
-  renderBattle();
 
-  // 3. Guides Filter & 3D Tilt
+  function initDesk() {
+    const wrap = document.getElementById('desk-checklist');
+    wrap.innerHTML = DESK_ITEMS.map((it, idx) => {
+      const url = 'https://www.' + AMZ_DOMAIN + '/s?k=' + encodeURIComponent(it.kw) + '&tag=' + encodeURIComponent(AMZ_TAG);
+      const checked = idx < 3 ? 'checked' : '';
+      return `<div class="check-item"><label><input type="checkbox" data-est="${it.est}" ${checked} onchange="calcDesk()"> ${it.name} <span style="color:var(--muted); font-weight:400;">(~${inr(it.est)})</span></label><a href="${url}" target="_blank" rel="nofollow sponsored noopener" style="font-size:0.82rem; font-weight:700; white-space:nowrap;">Compare &rarr;</a></div>`;
+    }).join('');
+    calcDesk();
+  }
+
+  function calcDesk() {
+    let total = 0, count = 0;
+    document.querySelectorAll('#desk-checklist input[type="checkbox"]:checked').forEach(cb => {
+      total += parseInt(cb.dataset.est, 10) || 0;
+      count++;
+    });
+    document.getElementById('desk-total').textContent = inr(total);
+    document.getElementById('desk-count').textContent = count + ' of ' + DESK_ITEMS.length;
+  }
+
   let activeCat = 'ALL';
   function filterCat(cat, btn) {
     activeCat = cat;
-    document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.fpill').forEach(b => b.classList.remove('active'));
     if (btn) btn.classList.add('active');
     applyFilters();
   }
   function applyFilters() {
     const q = (document.getElementById('site-search').value || '').toLowerCase().trim();
     let visible = 0;
-    document.querySelectorAll('#posts-grid .post-card').forEach(card => {
+    document.querySelectorAll('#posts-grid .guide-card').forEach(card => {
       const okCat = activeCat === 'ALL' || card.dataset.cat === activeCat;
       const okQ = !q || card.dataset.search.includes(q);
       const show = okCat && okQ;
@@ -634,83 +517,10 @@ window.addEventListener('scroll', () => {
     });
     document.getElementById('empty-msg').style.display = visible === 0 ? 'block' : 'none';
   }
-  document.querySelectorAll('.tilt-card').forEach(card => {
-    card.addEventListener('mousemove', e => {
-      const r = card.getBoundingClientRect();
-      const x = ((e.clientX - r.left) / r.width - 0.5) * 8;
-      const y = ((e.clientY - r.top) / r.height - 0.5) * -8;
-      card.style.transform = `perspective(700px) rotateX(${y}deg) rotateY(${x}deg) translateY(-3px)`;
-    });
-    card.addEventListener('mouseleave', () => { card.style.transform = ''; });
-  });
 
-  // 4. SmartPick AI Buddy (Instant Local Mode + Optional Live Cloudflare Worker Groq Mode)
-  function toggleDrawer() { document.getElementById('assistant-drawer').classList.toggle('open'); }
-  function openBuddy() { document.getElementById('assistant-drawer').classList.add('open'); }
-  function sendQuick(text) {
-    document.getElementById('finder-q').value = text;
-    askBuddy(new Event('submit'));
-  }
-  async function askBuddy(e) {
-    e.preventDefault();
-    const inp = document.getElementById('finder-q');
-    const raw = inp.value.trim();
-    if (!raw) return;
-    inp.value = '';
-    const body = document.getElementById('drawer-body');
-    const userDiv = document.createElement('div');
-    userDiv.className = 'msg-user';
-    userDiv.textContent = raw;
-    body.appendChild(userDiv);
-
-    const aiDiv = document.createElement('div');
-    aiDiv.className = 'msg-ai';
-    aiDiv.textContent = 'Thinking...';
-    body.appendChild(aiDiv);
-    body.scrollTop = body.scrollHeight;
-
-    if (AI_WORKER_URL) {
-      try {
-        const resp = await fetch(AI_WORKER_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ query: raw, guides: INDEX_DATA.slice(0, 12) })
-        });
-        if (resp.ok) {
-          const data = await resp.json();
-          const kw = data.amazon_keyword || raw;
-          aiDiv.innerHTML = `${data.reply || 'Here are my top picks:'}<br><a class="btn" style="margin-top:0.5rem; display:inline-block;" href="${amzUrl(kw)}" target="_blank" rel="nofollow sponsored noopener">See Top Picks on Amazon &rarr;</a>`;
-          body.scrollTop = body.scrollHeight;
-          return;
-        }
-      } catch (_) {}
-    }
-
-    const q = raw.toLowerCase();
-    const words = q.split(/\s+/).filter(w => w.length > 2);
-    const hits = INDEX_DATA.filter(item => {
-      const hay = (item.title + ' ' + item.cat + ' ' + item.desc).toLowerCase();
-      return words.some(w => hay.includes(w));
-    }).slice(0, 3);
-    const allGear = Object.values(BUILDER_DATA).flatMap(m => m.items);
-    const gearHits = allGear.filter(g => words.some(w => (g.name + ' ' + g.why + ' ' + g.kw).toLowerCase().includes(w))).slice(0, 2);
-
-    let out = '';
-    if (hits.length) {
-      out += '<strong>Matching SmartPick Guides:</strong><ul style="padding-left:1rem; margin:0.35rem 0;">' +
-        hits.map(h => `<li><a href="${h.url}">${h.title}</a></li>`).join('') + '</ul>';
-    }
-    if (gearHits.length) {
-      out += '<strong>Quick Gear Matches:</strong><ul style="padding-left:1rem; margin:0.35rem 0;">' +
-        gearHits.map(g => `<li><a href="${amzUrl(g.kw)}" target="_blank" rel="nofollow sponsored">${g.name} (~₹${g.est}) &rarr;</a></li>`).join('') + '</ul>';
-    }
-    if (!out) {
-      out = `I searched our studio for <strong>"${raw.replace(/</g,'&lt;')}"</strong>. Check live options directly on Amazon.in:`;
-    }
-    out += `<br><a class="btn" style="margin-top:0.45rem;" href="${amzUrl(raw)}" target="_blank" rel="nofollow sponsored noopener">Shop "${raw.replace(/</g,'&lt;')}" on Amazon &rarr;</a>`;
-    aiDiv.innerHTML = out;
-    body.scrollTop = body.scrollHeight;
-  }
+  calcFuel();
+  calcEmi();
+  initDesk();
   </script>
 </body>
 </html>
